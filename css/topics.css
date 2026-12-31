@@ -1,0 +1,272 @@
+/* Topics Page — Glassmorphism Hub */
+.topics-bg {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(59, 75, 208, 0.28), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(0, 162, 255, 0.2), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(23, 25, 79, 0.35), transparent 55%),
+    #f4f6fb;
+  overflow-x: clip;
+}
+
+.topics-hero {
+  background: linear-gradient(120deg, #11143f 0%, #20266b 58%, #3b4bd0 100%);
+  color: #ffffff;
+  padding: 64px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.topics-hero::after {
+  content: "∫  ∇  ∑  λ";
+  position: absolute;
+  right: 5%;
+  bottom: -12px;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.08);
+  letter-spacing: 14px;
+  pointer-events: none;
+}
+
+.topics-toolbar {
+  margin-top: -28px;
+  position: relative;
+  z-index: 3;
+}
+
+.glass-toolbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 14px 36px rgba(17, 20, 63, 0.12);
+  border-radius: 20px;
+  padding: 18px 22px;
+}
+
+.topic-filter-btn {
+  border: 1px solid rgba(23, 25, 79, 0.16);
+  background: rgba(255, 255, 255, 0.65);
+  color: #17194f;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-filter-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(52, 60, 186, 0.12);
+}
+
+.topic-filter-btn.active {
+  background: linear-gradient(120deg, #17194f, #343cba);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(52, 60, 186, 0.28);
+}
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.glass-topic-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 14px 34px rgba(17, 20, 63, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+  overflow: hidden;
+}
+
+.glass-topic-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto auto -40%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 147, 255, 0.32), transparent 70%);
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+
+.glass-topic-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(70, 86, 220, 0.45);
+  box-shadow:
+    0 24px 48px rgba(23, 25, 79, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.glass-topic-card:hover::before {
+  transform: translate(24px, 24px);
+}
+
+.topic-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topic-icon-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #17194f, #4656dc);
+  box-shadow: 0 10px 20px rgba(52, 60, 186, 0.25);
+}
+
+.topic-level-pill {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: #17194f;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 25, 79, 0.12);
+}
+
+.glass-topic-card h3 {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #11143f;
+}
+
+.glass-topic-card p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.topic-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-tags span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #20266b;
+  background: rgba(70, 86, 220, 0.1);
+  border: 1px solid rgba(70, 86, 220, 0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.topic-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(17, 20, 63, 0.08);
+}
+
+.topic-btn-preview {
+  border: 1px solid rgba(23, 25, 79, 0.2);
+  background: rgba(255, 255, 255, 0.75);
+  color: #17194f;
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 8px 14px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.topic-btn-preview:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.topic-btn-open {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 8px 16px;
+  border-radius: 11px;
+  color: #ffffff;
+  background: linear-gradient(120deg, #17194f, #343cba);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.topic-btn-open:hover {
+  color: #ffffff;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Glass Preview Drawer / Modal */
+.topic-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(11, 14, 42, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.topic-modal-backdrop.open {
+  display: flex;
+}
+
+.topic-modal-card {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 24px;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 28px 70px rgba(11, 14, 42, 0.32);
+  color: #11143f;
+}
+
+.topic-modal-card code {
+  display: block;
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(17, 20, 63, 0.07);
+  color: #17194f;
+  font-size: 0.95rem;
+}
