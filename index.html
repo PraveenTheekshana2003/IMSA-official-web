@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Home | IMSA RUSL</title>
+  <meta name="description" content="IMSA RUSL — learn, practise and explore industrial mathematics.">
+  <link rel="icon" href="images/imsa-logo.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <header class="imsa-navbar">
+    <div class="container imsa-nav-inner">
+      <a class="imsa-brand" href="index.html">
+        <img src="images/imsa-logo.jpg" alt="IMSA Logo">
+        <span class="imsa-brand-text">
+          <strong>Industrial Mathematics Students' Association</strong>
+          <small>RUSL</small>
+        </span>
+      </a>
+      <button class="imsa-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="imsaNavLinks">
+        <i class="bi bi-list"></i>
+      </button>
+      <nav class="imsa-nav-links" id="imsaNavLinks" aria-label="Primary navigation">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="topics.html">Topics</a>
+        <a class="nav-link" href="practice.html">Practice</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="calculators.html">Calculators</a>
+        <a class="nav-link" href="articles.html">Articles</a>
+        <a class="nav-link" href="about.html">About Us</a>
+        <a class="nav-link" href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="eyebrow mb-3">Industrial Mathematics Students' Association · RUSL</div>
+            <h1>Think mathematically. <span style="color:#aeb8ff">Build what’s next.</span></h1>
+            <p class="mt-4">A learning community where mathematics meets practical problem-solving, creativity and research. Explore lessons, practise concepts and use interactive mathematical tools.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a class="btn btn-light rounded-pill px-4 py-3 fw-bold" href="topics.html">Explore learning <i class="bi bi-arrow-up-right"></i></a>
+              <a class="btn btn-outline-light rounded-pill px-4 py-3 fw-bold" href="about.html">Discover IMSA</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-panel">
+              <div class="math-orbit" id="integralOrbit" aria-label="Interactive dot-matrix integral symbol">
+                <div class="ring"></div>
+                <canvas id="integralDotsCanvas" width="260" height="240"></canvas>
+              </div>
+              <div class="row text-center g-2">
+                <div class="col-4"><strong>Learn</strong><small class="d-block text-white-50">Concepts</small></div>
+                <div class="col-4"><strong>Practise</strong><small class="d-block text-white-50">Skills</small></div>
+                <div class="col-4"><strong>Explore</strong><small class="d-block text-white-50">Ideas</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Your mathematics hub</div>
+          <h2>Everything you need to keep learning</h2>
+          <p>Move from understanding a concept to applying it with guided resources and practical tools.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <a href="topics.html" class="text-reset">
+              <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-book-half"></i></div>
+                <h3>Learning</h3>
+                <p>Explore lessons with English and Sinhala explanations.</p>
+                <span class="arrow-link">Browse lessons →</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <a href="practice.html" class="text-reset">
+              <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-stopwatch"></i></div>
+                <h3>Practice</h3>
+                <p>Test your knowledge with timed quizzes and explanations.</p>
+                <span class="arrow-link">Start practising →</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <a href="calculators.html" class="text-reset">
+              <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-calculator"></i></div>
+                <h3>Calculators</h3>
+                <p>Use mathematical tools, matrices and interactive graphs.</p>
+                <span class="arrow-link">Open tools →</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <a href="articles.html" class="text-reset">
+              <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-journal-richtext"></i></div>
+                <h3>Articles</h3>
+                <p>Read accessible articles across mathematics topics.</p>
+                <span class="arrow-link">Read articles →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="eyebrow">About the association</div>
+            <h2 class="fw-bold mt-2" style="color:var(--navy)">A community for mathematical thinking and innovation.</h2>
+            <p class="text-secondary mt-3">IMSA brings students together to develop mathematical knowledge, share ideas and explore how mathematics can address real-world challenges.</p>
+            <a href="about.html" class="btn btn-imsa mt-2">Learn about IMSA</a>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-6"><div class="stat-card"><strong>Learn</strong><span>Build strong foundations</span></div></div>
+              <div class="col-6"><div class="stat-card"><strong>Connect</strong><span>Share knowledge</span></div></div>
+              <div class="col-6"><div class="stat-card"><strong>Innovate</strong><span>Apply mathematics</span></div></div>
+              <div class="col-6"><div class="stat-card"><strong>Research</strong><span>Explore new ideas</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Association highlights</div>
+          <h2>Achievements and milestones</h2>
+          <p>Replace these starter cards with confirmed IMSA achievements, awards and milestones.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4"><div class="content-card"><span class="pill">Community</span><h3 class="mt-3">Student engagement</h3><p>Workshops and peer-learning activities that encourage students to explore mathematics together.</p></div></div>
+          <div class="col-md-4"><div class="content-card"><span class="pill">Knowledge</span><h3 class="mt-3">Learning initiatives</h3><p>Sharing educational resources and opportunities to strengthen mathematical understanding.</p></div></div>
+          <div class="col-md-4"><div class="content-card"><span class="pill">Innovation</span><h3 class="mt-3">Research culture</h3><p>Encouraging students to connect mathematical theory with research and practical applications.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="imsa-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="images/imsa-logo.jpg" alt="IMSA Logo">
+            <div>
+              <h5 class="mb-0">IMSA</h5>
+              <small class="footer-muted">Industrial Mathematics Students' Association · RUSL</small>
+            </div>
+          </div>
+          <p class="footer-muted mb-0">Supporting students in industrial mathematics, computation, problem-solving, and collaborative research.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6>Explore</h6>
+          <a href="topics.html">Topics</a>
+          <a href="practice.html">Practice</a>
+          <a href="games.html">Games</a>
+          <a href="calculators.html">Calculators</a>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6>Community</h6>
+          <a href="articles.html">Articles</a>
+          <a href="about.html">About Us</a>
+          <a href="admin.html">Admin</a>
+        </div>
+      </div>
+      <hr>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small footer-muted">
+        <span>© 2026 Industrial Mathematics Students' Association (IMSA), Rajarata University of Sri Lanka.</span>
+        <span>Open learning hub</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

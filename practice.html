@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMSA – Practice</title>
+    <link rel="icon" href="images/imsa-logo.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .level-selector { display: flex; justify-content: center; gap: 12px; margin-bottom: 36px; flex-wrap: wrap; }
+        .level-btn { padding: 9px 26px; border-radius: 30px; font-size: 15px; font-weight: bold; cursor: pointer; border: 2px solid transparent; transition: 0.3s; }
+        .level-btn.easy   { border-color: #4caf50; color: #4caf50; background: transparent; }
+        .level-btn.medium { border-color: #00a2ff; color: #00a2ff; background: transparent; }
+        .level-btn.hard   { border-color: #e53935; color: #e53935; background: transparent; }
+        .level-btn.easy.active,   .level-btn.easy:hover   { background: #4caf50; color: #fff; }
+        .level-btn.medium.active, .level-btn.medium:hover { background: #00a2ff; color: #fff; }
+        .level-btn.hard.active,   .level-btn.hard:hover   { background: #e53935; color: #fff; }
+        .level-badge { display: inline-block; font-size: 13px; padding: 3px 12px; border-radius: 20px; font-weight: bold; margin-left: 10px; vertical-align: middle; }
+        .badge-easy   { background: #4caf50; color: #fff; }
+        .badge-medium { background: #00a2ff; color: #fff; }
+        .badge-hard   { background: #e53935; color: #fff; }
+        .level-panel { display: none; }
+        .level-panel.active { display: block; }
+        .diff-info { max-width: 680px; margin: 0 auto 28px; padding: 10px 18px; border-radius: 10px; font-size: 14px; color: #ccc; text-align: left; }
+        .diff-info.easy   { background: rgba(76,175,80,0.12);  border-left: 4px solid #4caf50; }
+        .diff-info.medium { background: rgba(0,162,255,0.12);  border-left: 4px solid #00a2ff; }
+        .diff-info.hard   { background: rgba(229,57,53,0.12);  border-left: 4px solid #e53935; }
+    </style>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+
+    <header class="imsa-navbar">
+        <div class="container imsa-nav-inner">
+            <a class="imsa-brand" href="index.html">
+                <img src="images/imsa-logo.jpg" alt="IMSA Logo">
+                <span class="imsa-brand-text">
+                    <strong>Industrial Mathematics Students' Association</strong>
+                    <small>RUSL</small>
+                </span>
+            </a>
+            <button class="imsa-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="imsaNavLinks">
+                <i class="bi bi-list"></i>
+            </button>
+            <nav class="imsa-nav-links" id="imsaNavLinks" aria-label="Primary navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="topics.html">Topics</a>
+                <a class="nav-link active" href="practice.html">Practice</a>
+                <a class="nav-link" href="games.html">Games</a>
+                <a class="nav-link" href="calculators.html">Calculators</a>
+                <a class="nav-link" href="articles.html">Articles</a>
+                <a class="nav-link" href="about.html">About Us</a>
+                <a class="nav-link" href="admin.html">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="practice-section">
+        <h2>Practice Problems</h2>
+        <p class="subtitle">University-level practice. Play round by round, earn stars and XP!</p>
+        <div id="game"></div>
+    </section>
+
+  <footer class="imsa-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="images/imsa-logo.jpg" alt="IMSA Logo">
+            <div>
+              <h5 class="mb-0">IMSA</h5>
+              <small class="footer-muted">Industrial Mathematics Students' Association · RUSL</small>
+            </div>
+          </div>
+          <p class="footer-muted mb-0">Supporting students in industrial mathematics, computation, problem-solving, and collaborative research.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6>Explore</h6>
+          <a href="topics.html">Topics</a>
+          <a href="practice.html">Practice</a>
+          <a href="games.html">Games</a>
+          <a href="calculators.html">Calculators</a>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6>Community</h6>
+          <a href="articles.html">Articles</a>
+          <a href="about.html">About Us</a>
+          <a href="admin.html">Admin</a>
+        </div>
+      </div>
+      <hr>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small footer-muted">
+        <span>© 2026 Industrial Mathematics Students' Association (IMSA), Rajarata University of Sri Lanka.</span>
+        <span>Open learning hub</span>
+      </div>
+    </div>
+  </footer>
+  
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/site.js"></script>
+    <script src="js/practice.js?v=2"></script>
+</body>
+</html>
