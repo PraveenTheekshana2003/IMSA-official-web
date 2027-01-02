@@ -88,39 +88,40 @@ globalThis.MS_mkRound=mkRound;
 globalThis.MS_T=T;
 if(typeof document==="undefined")return;
 /* ---------- UI ---------- */
-const TOP={algebra:'🔢 Algebra',geometry:'📐 Geometry',calculus:'∫ Calculus',statistics:'📊 Statistics',arithmetic:'➕ Arithmetic'},ICO={easy:'🟢',medium:'🟡',hard:'🔴'};
+const TOP={algebra:'🔢 Algebra',geometry:'📐 Geometry',calculus:'∫ Calculus',statistics:'📊 Statistics',arithmetic:'➕ Arithmetic'},ICO={easy:'🔵',medium:'🟡',hard:'🔴'};
 let P={};try{P=JSON.parse(localStorage.ms_prac2||'{}')}catch(e){}
 const best=(t,n)=>P[t+n]??-1,stars=s=>s>=9?3:s>=7?2:s>=5?1:0,star=s=>'★'.repeat(stars(s))+'☆'.repeat(3-stars(s));
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const css=document.createElement('style');css.textContent=`#game{max-width:860px;margin:0 auto;padding:0 12px}
 .g-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
 .g-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
-.g-tabs button,.g-btns button,.g-n,.g-x{border:2px solid #00a2ff;background:transparent;color:inherit;border-radius:30px;padding:8px 18px;font-weight:700;cursor:pointer}
-.g-tabs .on,.g-btns button:first-child,.g-n{background:#00a2ff;color:#fff}
+.g-tabs button,.g-btns button,.g-n,.g-x{border:2px solid #343cba;background:transparent;color:inherit;border-radius:30px;padding:8px 18px;font-weight:700;cursor:pointer}
+.g-tabs .on,.g-btns button:first-child,.g-n{background:#343cba;color:#fff}
 .g-l{margin:18px 0 8px}.g-l small{opacity:.6;font-weight:400}
 .g-tiles{display:flex;gap:10px;flex-wrap:wrap}
-.g-t{width:120px;padding:12px;border-radius:14px;border:2px solid rgba(0,162,255,.45);background:rgba(0,162,255,.08);color:inherit;cursor:pointer;text-align:center;transition:.2s}
-.g-t:hover{transform:translateY(-3px);border-color:#00a2ff}.g-t b{display:block;font-size:1.1rem}.g-t.done{border-color:#4caf50;background:rgba(76,175,80,.12)}.g-t span{font-size:.85rem}
-.g-prog{height:8px;border-radius:8px;background:rgba(127,127,127,.25);overflow:hidden;margin-bottom:16px}.g-prog i{display:block;height:100%;background:#00a2ff;transition:.3s}
+.g-t{width:120px;padding:12px;border-radius:14px;border:2px solid rgba(52,60,186,.45);background:rgba(52,60,186,.08);color:inherit;cursor:pointer;text-align:center;transition:.2s}
+.g-t:hover{transform:translateY(-3px);border-color:#343cba}.g-t b{display:block;font-size:1.1rem}.g-t.done{border-color:#4656dc;background:rgba(70,86,220,.12)}.g-t span{font-size:.85rem}
+.g-prog{height:8px;border-radius:8px;background:rgba(127,127,127,.25);overflow:hidden;margin-bottom:16px}.g-prog i{display:block;height:100%;background:#343cba;transition:.3s}
 .g-q h3{margin:6px 0 14px}.g-o{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;border-radius:12px;border:2px solid rgba(127,127,127,.4);background:rgba(127,127,127,.08);color:inherit;font-size:1rem;cursor:pointer}
-.g-o:not(:disabled):hover{border-color:#00a2ff}.g-o.ok{border-color:#4caf50;background:rgba(76,175,80,.25)}.g-o.no{border-color:#e53935;background:rgba(229,57,53,.25)}
-.g-fb{margin-top:12px;padding:12px 16px;border-radius:12px;border-left:5px solid}.g-fb.ok{border-color:#4caf50;background:rgba(76,175,80,.12)}.g-fb.no{border-color:#e53935;background:rgba(229,57,53,.12)}
+.g-o:not(:disabled):hover{border-color:#343cba}.g-o.ok{border-color:#4656dc;background:rgba(70,86,220,.25)}.g-o.no{border-color:#e53935;background:rgba(229,57,53,.25)}
+.g-fb{margin-top:12px;padding:12px 16px;border-radius:12px;border-left:5px solid}.g-fb.ok{border-color:#4656dc;background:rgba(70,86,220,.12)}.g-fb.no{border-color:#e53935;background:rgba(229,57,53,.12)}
 .g-x2{max-width:1100px!important}.g-ex{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;text-align:left;align-items:start}
 .g-card{background:#161b22;border:1px solid #2b333d;border-radius:10px;padding:16px;margin-bottom:16px}
 .g-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.g-count{background:#252c36;border-radius:6px;padding:8px 14px;font-weight:600}
-.g-mv{border:0;border-radius:6px;padding:8px 16px;margin-left:8px;background:#0f8f87;color:#fff;font-weight:600}.g-mv:disabled{opacity:.4}
+.g-mv{border:0;border-radius:6px;padding:8px 16px;margin-left:8px;background:#343cba;color:#fff;font-weight:600}.g-mv:disabled{opacity:.4}
 .g-ex h3{font-size:1.3rem;margin:18px 0 12px}.g-qbox{background:#1f262f;border-radius:8px;padding:18px;margin-bottom:18px;font-size:1.1rem}
 .g-o{display:flex;gap:12px;align-items:center}.g-o i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #7d8794}.g-o.sel i{border:5px solid currentColor}
 .g-time{text-align:center;background:#2c1619;border-color:#6b2a30;color:#ff6b6b}.g-time b{display:block;font-size:2rem}
 .g-acc{text-align:center}.g-acc b{display:block;font-size:2.2rem}.g-row{display:flex;justify-content:space-between;margin-top:6px}
 .g-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}.g-nav button{border:1px solid #3a434f;border-radius:6px;background:transparent;color:inherit;padding:6px 0;font-size:.9rem}
-.g-nav .ok{border-color:#4caf50;background:rgba(76,175,80,.2)}.g-nav .no{border-color:#e53935;background:rgba(229,57,53,.2)}.g-nav .cur{outline:2px solid #00a2ff;outline-offset:1px}
+.g-nav .ok{border-color:#4656dc;background:rgba(70,86,220,.2)}.g-nav .no{border-color:#e53935;background:rgba(229,57,53,.2)}.g-nav .cur{outline:2px solid #343cba;outline-offset:1px}
 @media(max-width:1100px){.g-ex{grid-template-columns:1fr}}
-.g-ex{background:#f1f6f6;color:#1f2933;padding:16px;border-radius:12px}html[data-theme="light"] .g-ex{filter:invert(1) hue-rotate(180deg)}
-.g-ex .g-card{background:#fff;border-color:#e3eaea}.g-ex h3{color:#1f2933}.g-ex .g-count,.g-ex .g-qbox{background:#f3f4f5}.g-ex .g-o{background:#fff;border:1px solid #dde3e6}
-.g-ex .g-o.ok{border-color:#4caf50;background:#e8f7e9}.g-ex .g-o.no{border-color:#e53935;background:#fdeaea}.g-ex .g-time{background:#fdeeee;border-color:#f5c2c2;color:#d32f2f}
-.g-ex .g-nav button{border-color:#dde3e6}.g-ex .g-nav .ok{border-color:#4caf50;background:#e8f7e9}.g-ex .g-nav .no{border-color:#e53935;background:#fdeaea}
-.g-ex .g-fb ol{text-align:left;padding-left:22px;margin:6px 0 0}.practice-section.g-quiz>h2,.practice-section.g-quiz>.subtitle{display:none}
+.g-ex{background:#f4f6fb;color:#1f2933;padding:16px;border-radius:12px}html[data-theme="light"] .g-ex{filter:invert(1) hue-rotate(180deg)}
+.g-ex .g-card{background:#fff;border-color:#e9ecf5;border-radius:18px;box-shadow:0 12px 35px rgba(28,36,80,.07)}.g-ex h3{color:#17194f;font-weight:800}
+.g-l{color:#17194f;font-weight:800}.g-t{background:#fff!important;border:1px solid #e9ecf5;box-shadow:0 12px 35px rgba(28,36,80,.07)}.g-t b{color:#17194f}.g-t.done{background:#eef0ff!important}.g-ex .g-count,.g-ex .g-qbox{background:#f3f4f5}.g-ex .g-o{background:#fff;border:1px solid #dde3e6}
+.g-ex .g-o.ok{border-color:#4656dc;background:#eef0ff}.g-ex .g-o.no{border-color:#e53935;background:#fdeaea}.g-ex .g-time{background:#fdeeee;border-color:#f5c2c2;color:#d32f2f}
+.g-ex .g-nav button{border-color:#dde3e6}.g-ex .g-nav .ok{border-color:#4656dc;background:#eef0ff}.g-ex .g-nav .no{border-color:#e53935;background:#fdeaea}
+.g-ex .g-fb ol{text-align:left;padding-left:22px;margin:6px 0 0}.practice-section.g-quiz>.practice-hero{display:none}
 .g-res{text-align:center}.g-res h2{font-size:2.4rem;color:#ffc107}.g-sc{font-size:3rem;font-weight:800}.g-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
 .g-rv{text-align:left;margin:10px 0;padding:12px 16px;border-radius:12px;background:rgba(127,127,127,.1)}`;document.head.appendChild(css);
 let S={t:'algebra'},el,TM;
@@ -131,7 +132,7 @@ el.classList.add('g-x2');el.parentElement.classList.add('g-quiz');el.innerHTML=`
 <h3>${name} | Round ${S.n-(LV[l][0]-1)}, ${l}</h3><div class="g-qbox">${q.q}</div>${q.o.map((o,k)=>`<button class="g-o ${done?(o===q.a?'ok':k===c?'no':''):''} ${k===c?'sel':''}" onclick="G.pick(${k})" ${done?'disabled':''}><i></i>${o}</button>`).join('')}
 ${done?`<div class="g-fb ${right(i)?'ok':'no'}">${right(i)?'✔ Correct!':'✘ Not quite. Answer: <b>'+q.a+'</b>'}<ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}</div>
 <aside><div class="g-card g-time">⏱ Time remaining<b id="gt"></b></div>
-<div class="g-card"><div class="g-acc">Live score<b>${n?Math.round(S.sc/n*100)+'%':'–'}</b><small>Accuracy</small></div><div class="g-row"><span>✅ Correct</span><span>${S.sc}</span></div><div class="g-row"><span>❌ Wrong</span><span>${n-S.sc}</span></div><div class="g-row"><span>⚪ Remaining</span><span>${10-n}</span></div></div>
+<div class="g-card"><div class="g-acc">Live score<b>${n?Math.round(S.sc/n*100)+'%':'–'}</b><small>Accuracy</small></div><div class="g-row"><span><span style="color:#343cba">✔</span> Correct</span><span>${S.sc}</span></div><div class="g-row"><span>❌ Wrong</span><span>${n-S.sc}</span></div><div class="g-row"><span>⚪ Remaining</span><span>${10-n}</span></div></div>
 <div class="g-card">Question navigator<div class="g-nav">${S.qs.map((_,k)=>{const st=S.ans[k]===undefined?'':right(k)?'ok':'no';return`<button class="${st} ${k===i?'cur':''}" onclick="G.go(${k})">${st?(st==='ok'?'✓ ':'✗ '):''}${k+1}</button>`}).join('')}</div></div>
 <div class="g-btns"><button onclick="G.finish()">Finish round</button><button onclick="G.map()">Exit</button></div></aside></div>`;tick()};
 const result=()=>{clearInterval(TM);el.classList.remove('g-x2');el.parentElement.classList.remove('g-quiz');S.bad=S.qs.filter((q,k)=>q.o[S.ans[k]]!==q.a);const{t,n,sc}=S,l=lvOf(n),s=stars(sc),nx=LV[l].includes(n+1)?n+1:0,jump=L=>LV[L].find(x=>best(t,x)<0)||LV[L][0];if(sc>best(t,n)){P[t+n]=sc;try{localStorage.ms_prac2=JSON.stringify(P)}catch(e){}}
