@@ -9,17 +9,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* Same font and colours as the Home page */
-        html body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #20243a; background: #f4f6fb; }
-        .practice-hero { background: linear-gradient(120deg, #11143f 0%, #20266b 58%, #3b4bd0 100%); color: #fff; text-align: center; padding: 56px 20px; margin-bottom: 36px; }
-        .practice-hero h2 { font-weight: 850; letter-spacing: -1px; font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 10px; }
-        .practice-hero p { color: #d7dcff; font-size: 1.08rem; margin: 0; }
-        /* space between the Hard rounds and the footer */
-        .practice-section { padding-bottom: 72px; }
-        .practice-section.g-quiz { padding-top: 24px; }
-    </style>
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/practice.css">
 </head>
 
 <body>
@@ -33,67 +24,70 @@
                     <small>Industrial Mathematics Students' Association · RUSL</small>
                 </span>
             </a>
-            <button class="imsa-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="imsaNavLinks">
+            <button class="imsa-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
+                aria-controls="imsaNavLinks">
                 <i class="bi bi-list"></i>
             </button>
-            <nav class="imsa-nav-links" id="imsaNavLinks" aria-label="Primary navigation">
-                <a class="nav-link" href="index.html">Home</a>
-                <a class="nav-link" href="topics.html">Topics</a>
-                <a class="nav-link active" href="practice.html">Practice</a>
-                <a class="nav-link" href="games.html">Games</a>
-                <a class="nav-link" href="calculators.html">Calculators</a>
-                <a class="nav-link" href="articles.html">Articles</a>
-                <a class="nav-link" href="about.html">About Us</a>
-                <a class="nav-link" href="admin.html">Admin</a>
-            </nav>
+      <nav class="imsa-nav-links" id="imsaNavLinks" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="topics.html">Topics</a>
+        <a class="nav-link" href="practice.html">Practice</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="calculators.html">Calculators</a>
+        <a class="nav-link" href="articles.html">Articles</a>
+        <a class="nav-link" href="about.html">About Us</a>
+        <a class="nav-link" href="admin.html">Admin</a>
+      </nav>
         </div>
     </header>
 
-    <section class="practice-section">
-        <div class="practice-hero">
-            <h2>Practice Problems</h2>
-            <p>Play round by round, earn stars and XP!</p>
-        </div>
-        <div id="game"></div>
-    </section>
+    <main class="practice-main">
+        <section class="practice-section">
+            <div class="practice-hero">
+                <span class="practice-pill"><i class="bi bi-sparkles"></i> Interactive Problem Arena</span>
+                <h2>Practice Problems</h2>
+                <p>Play round by round, build streaks, and earn stars &amp; XP.</p>
+            </div>
+            <div id="game"></div>
+        </section>
+    </main>
 
-  <footer class="imsa-footer py-5">
-    <div class="container">
+  <footer class="imsa-footer">
+    <div class="container py-5">
       <div class="row g-4">
         <div class="col-lg-5">
           <div class="d-flex align-items-center gap-3 mb-3">
             <img src="images/imsa-logo.jpg" alt="IMSA Logo">
             <div>
               <h5 class="mb-0">IMSA</h5>
-              <small class="footer-muted">Industrial Mathematics Students' Association · RUSL</small>
+              <small>Industrial Mathematics Students' Association · RUSL</small>
             </div>
           </div>
-          <p class="footer-muted mb-0">Supporting students in industrial mathematics, computation, problem-solving, and collaborative research.</p>
+          <p class="footer-muted mb-0">Industrial Mathematics Students' Association, Rajarata University of Sri Lanka. Supporting students with structured topics, practice, games, calculators, and articles.</p>
         </div>
         <div class="col-6 col-lg-3">
           <h6>Explore</h6>
+          <a href="index.html">Home</a>
           <a href="topics.html">Topics</a>
           <a href="practice.html">Practice</a>
           <a href="games.html">Games</a>
-          <a href="calculators.html">Calculators</a>
         </div>
         <div class="col-6 col-lg-4">
-          <h6>Community</h6>
+          <h6>Resources</h6>
+          <a href="calculators.html">Calculators</a>
           <a href="articles.html">Articles</a>
           <a href="about.html">About Us</a>
           <a href="admin.html">Admin</a>
         </div>
       </div>
       <hr>
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small footer-muted">
-        <span>© 2026 Industrial Mathematics Students' Association (IMSA), Rajarata University of Sri Lanka.</span>
-        <span>Open learning hub</span>
-      </div>
+      <p class="footer-muted mb-0 small">&copy; <span id="imsaYear">2027</span> Industrial Mathematics Students' Association · Rajarata University of Sri Lanka.</p>
     </div>
   </footer>
-  
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="js/site.js"></script>
-    <script src="js/practice.js?v=3"></script>
+    <script src="js/practice.js?v=6"></script>
 </body>
+
 </html>

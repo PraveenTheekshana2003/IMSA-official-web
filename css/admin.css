@@ -1,0 +1,331 @@
+/* IMSA Admin Panel — aligned with #11143f, #17194f, #343cba, #4656dc, #f4f6fb */
+body.adm-body {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(70, 86, 220, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 8%, rgba(52, 60, 186, 0.1), transparent 34%),
+    #f4f6fb;
+  color: #17194f;
+}
+
+.adm-wrap {
+  max-width: 1120px;
+  padding-top: 34px;
+  padding-bottom: 76px;
+}
+
+.adm-hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 46px 26px 40px;
+  margin-bottom: 26px;
+  border-radius: 22px;
+  color: #ffffff;
+  background: linear-gradient(125deg, #11143f 0%, #17194f 55%, #343cba 100%);
+  box-shadow: 0 16px 38px rgba(17, 20, 63, 0.18);
+}
+
+.adm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #eef1ff;
+  margin-bottom: 12px;
+}
+
+.adm-hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 2.95rem);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.adm-hero h1 em {
+  color: #93c5fd;
+  font-style: normal;
+}
+
+.adm-hero p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #dce3ff;
+  font-size: 1.02rem;
+}
+
+.adm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 1px solid #dfe4f2;
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 10px 26px rgba(23, 25, 79, 0.07);
+}
+
+.adm-toolbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adm-toolbar-copy h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #17194f;
+  margin: 0 0 2px;
+}
+
+.adm-toolbar-copy p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.adm-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 6px;
+}
+
+.adm-jump-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #17194f;
+  border: 1.5px solid #c7d0ea;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.adm-jump-nav a:hover {
+  transform: translateY(-2px);
+  background: #eef0ff;
+  border-color: #343cba;
+  color: #343cba;
+}
+
+.adm-section {
+  margin-top: 30px;
+}
+
+.adm-sec-head h2.sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  font-size: 1.32rem;
+  font-weight: 850;
+  color: #17194f;
+}
+
+/* Composer Form */
+.adm-composer {
+  background: #ffffff;
+  border: 1px solid #dfe4f2;
+  border-radius: 20px;
+  padding: 26px 28px;
+  box-shadow: 0 12px 30px rgba(23, 25, 79, 0.08);
+}
+
+.adm-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #17194f;
+  margin-bottom: 6px;
+}
+
+.adm-composer input[type="text"],
+.adm-composer input[type="url"],
+.adm-composer select,
+.adm-composer textarea {
+  width: 100%;
+  background: #f8faff;
+  color: #17194f;
+  border: 1.5px solid #c7d0ea;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adm-composer input:focus,
+.adm-composer select:focus,
+.adm-composer textarea:focus {
+  border-color: #343cba;
+  box-shadow: 0 0 0 3px rgba(70, 86, 220, 0.18);
+}
+
+.adm-file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.adm-file-row input[type="file"] {
+  flex: 1;
+  min-width: 220px;
+  background: #f8faff;
+  border: 1.5px dashed #343cba;
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: #17194f;
+  font-size: 0.9rem;
+}
+
+.adm-img-preview {
+  display: block;
+  max-height: 220px;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 1px solid #dfe4f2;
+  margin-top: 12px;
+  object-fit: cover;
+}
+
+.adm-preview {
+  background: #f4f6fb;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 14px;
+  padding: 18px 20px;
+  min-height: 84px;
+  color: #20243a;
+}
+
+.adm-preview img {
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+/* Cards & Buttons */
+.adm-panel .row-i {
+  background: #ffffff;
+  color: #17194f;
+  border: 1px solid #dfe4f2;
+  border-left: 4px solid #343cba;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 12px 0;
+  box-shadow: 0 8px 22px rgba(23, 25, 79, 0.06);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+
+.adm-panel .row-i:hover {
+  transform: translateY(-3px);
+  border-color: #4656dc;
+  border-left-color: #17194f;
+  box-shadow: 0 16px 32px rgba(23, 25, 79, 0.12);
+}
+
+.adm-panel .row-i a {
+  color: #17194f;
+  font-size: 1.05rem;
+  font-weight: 800;
+  transition: color 0.18s ease;
+}
+
+.adm-panel .row-i a:hover {
+  color: #343cba;
+}
+
+.adm-panel .row-i p {
+  margin: 8px 0 0;
+  color: #20243a;
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.adm-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(52, 60, 186, 0.2);
+}
+
+.adm-btn-sm {
+  padding: 6px 14px;
+  font-size: 0.84rem;
+}
+
+.adm-btn-primary {
+  background: linear-gradient(120deg, #17194f, #343cba);
+  color: #ffffff;
+}
+
+.adm-btn-ghost {
+  background: #eef0ff;
+  color: #17194f;
+  border: 1.5px solid #343cba;
+}
+
+.adm-btn-ghost:hover {
+  background: linear-gradient(120deg, #17194f, #343cba);
+  color: #ffffff;
+}
+
+.adm-panel .ar-btn.green {
+  background: #15803d !important;
+  color: #ffffff !important;
+  border-radius: 999px;
+}
+
+.adm-panel .ar-btn.red {
+  background: #b91c1c !important;
+  color: #ffffff !important;
+  border-radius: 999px;
+}
+
+.adm-panel .row-i .full {
+  border-top: 1px solid #e2e8f0;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.adm-panel .row-i .full summary {
+  color: #343cba;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .adm-hero {
+    padding: 34px 18px 28px;
+  }
+
+  .adm-toolbar,
+  .adm-composer {
+    padding: 18px 16px;
+  }
+}

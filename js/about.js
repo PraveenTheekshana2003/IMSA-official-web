@@ -6,8 +6,8 @@
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let W, H, particles;
-    const COUNT = 60;
-    const LINK_DIST = 140;
+    const COUNT = 95;
+    const LINK_DIST = 175;
 
     function resize() {
         W = canvas.width = window.innerWidth;
@@ -17,10 +17,10 @@
     function Particle() {
         this.x = Math.random() * W;
         this.y = Math.random() * H;
-        this.vx = (Math.random() - 0.5) * 0.4;
-        this.vy = (Math.random() - 0.5) * 0.4;
-        this.r = Math.random() * 1.5 + 0.5;
-        this.alpha = Math.random() * 0.5 + 0.1;
+        this.vx = (Math.random() - 0.5) * 0.45;
+        this.vy = (Math.random() - 0.5) * 0.45;
+        this.r = Math.random() * 2.1 + 1.1;
+        this.alpha = Math.random() * 0.45 + 0.35;
     }
 
     function init() {
@@ -38,8 +38,8 @@
                 const dist = Math.sqrt(dx * dx + dy * dy);
                 if (dist < LINK_DIST) {
                     ctx.beginPath();
-                    ctx.strokeStyle = `rgba(29,78,216,${(1 - dist / LINK_DIST) * 0.16})`;
-                    ctx.lineWidth = 0.8;
+                    ctx.strokeStyle = `rgba(52, 60, 186, ${(1 - dist / LINK_DIST) * 0.42})`;
+                    ctx.lineWidth = 1.25;
                     ctx.moveTo(p.x, p.y);
                     ctx.lineTo(q.x, q.y);
                     ctx.stroke();
@@ -50,7 +50,7 @@
         particles.forEach(p => {
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(11,31,58,${p.alpha})`;
+            ctx.fillStyle = `rgba(23, 25, 79, ${Math.min(p.alpha + 0.25, 0.88)})`;
             ctx.fill();
 
             p.x += p.vx;
@@ -134,6 +134,9 @@ const scrollBtn = document.getElementById('scrollBtn');
 if (scrollBtn) {
     window.addEventListener('scroll', () => {
         scrollBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+    });
+    scrollBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
 

@@ -1,564 +1,548 @@
-/* ═══════════════════════════════════════════
-           BASE
-        ═══════════════════════════════════════════ */
-        body {
-            background: #000814;
-            color: #e0e8ff;
-            font-family: 'Exo 2', sans-serif;
-            min-height: 100vh;
-        }
-
-        .calc-page {
-            padding: 70px 20px 80px;
-        }
-
-        .page-hero {
-            text-align: center;
-            padding: 50px 20px 50px;
-        }
-
-        .page-hero h2 {
-            font-size: 46px;
-            font-weight: 700;
-            color: #00a2ff;
-            letter-spacing: -1px;
-            margin-bottom: 10px;
-        }
-
-        .page-hero p {
-            color: #7a8bb0;
-            font-size: 18px;
-        }
-
-        /* ═══════════════════════════════════════════
-           CALCULATOR TABS
-        ═══════════════════════════════════════════ */
-        .calc-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 44px;
-        }
-
-        .ctab {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 22px;
-            border: 1.5px solid #1e3a5f;
-            background: transparent;
-            color: #7a8bb0;
-            border-radius: 40px;
-            font-size: 15px;
-            font-family: 'Exo 2', sans-serif;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s;
-        }
-
-        .ctab:hover {
-            border-color: #00a2ff;
-            color: #00a2ff;
-        }
-
-        .ctab.active {
-            background: linear-gradient(135deg, #00a2ff, #1e90ff);
-            border-color: transparent;
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(0,162,255, 0.35);
-        }
-
-        .ctab .icon {
-            font-size: 18px;
-        }
-
-        /* ═══════════════════════════════════════════
-           PANELS
-        ═══════════════════════════════════════════ */
-        .calc-panel {
-            display: none;
-        }
-
-        .calc-panel.active {
-            display: block;
-            animation: fadeUp 0.35s ease;
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ═══════════════════════════════════════════
-           SHARED CARD
-        ═══════════════════════════════════════════ */
-        .calc-card {
-            background: #060f1e;
-            border: 1px solid #0f2540;
-            border-radius: 20px;
-            max-width: 620px;
-            margin: 0 auto;
-            padding: 38px 40px 44px;
-            box-shadow: 0 0 60px rgba(0, 100, 255, 0.08);
-        }
-
-        .calc-card h3 {
-            font-size: 22px;
-            font-weight: 700;
-            color: #00a2ff;
-            margin-bottom: 6px;
-        }
-
-        .calc-card .desc {
-            color: #5a6e90;
-            font-size: 14px;
-            margin-bottom: 28px;
-        }
-
-        /* ═══════════════════════════════════════════
-           DISPLAY (standard calc)
-        ═══════════════════════════════════════════ */
-        .display-wrap {
-            background: #020a14;
-            border: 1px solid #0f2540;
-            border-radius: 14px;
-            padding: 16px 20px;
-            margin-bottom: 20px;
-            text-align: right;
-            min-height: 88px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-        }
-
-        .display-expr {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 14px;
-            color: #3a5a80;
-            min-height: 20px;
-            word-break: break-all;
-        }
-
-        .display-val {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 38px;
-            color: #e0f0ff;
-            letter-spacing: -1px;
-            word-break: break-all;
-        }
-
-        /* ═══════════════════════════════════════════
-           BUTTON GRID (standard)
-        ═══════════════════════════════════════════ */
-        .btn-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-
-        .btn-grid button {
-            font-family: 'Exo 2', sans-serif;
-            font-size: 18px;
-            font-weight: 600;
-            padding: 18px 0;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .btn-grid button:active {
-            transform: scale(0.94);
-        }
-
-        .btn-num {
-            background: #0d1e30;
-            color: #c8d8f0;
-        }
-
-        .btn-num:hover {
-            background: #152a42;
-        }
-
-        .btn-op {
-            background: #0d1e30;
-            color: #00a2ff;
-        }
-
-        .btn-op:hover {
-            background: #1a2f45;
-        }
-
-        .btn-fn {
-            background: #0a1828;
-            color: #00aaff;
-            font-size: 14px;
-        }
-
-        .btn-fn:hover {
-            background: #0f2035;
-        }
-
-        .btn-eq {
-            background: linear-gradient(135deg, #00a2ff, #1e90ff);
-            color: #fff;
-            grid-column: span 2;
-        }
-
-        .btn-eq:hover {
-            opacity: 0.88;
-        }
-
-        .btn-clear {
-            background: #1a0a00;
-            color: #00a2ff;
-        }
-
-        .btn-clear:hover {
-            background: #2a1000;
-        }
-
-        /* ═══════════════════════════════════════════
-           FORM-BASED CALCULATORS
-        ═══════════════════════════════════════════ */
-        .field-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
-        .field-group.single {
-            grid-template-columns: 1fr;
-        }
-
-        .field-group.triple {
-            grid-template-columns: 1fr 1fr 1fr;
-        }
-
-        label.field-label {
-            display: block;
-            color: #5a7090;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 6px;
-        }
-
-        input.calc-input,
-        select.calc-input {
-            width: 100%;
-            background: #020a14;
-            border: 1px solid #0f2540;
-            border-radius: 10px;
-            padding: 12px 16px;
-            color: #c8d8f0;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 16px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        input.calc-input:focus,
-        select.calc-input:focus {
-            border-color: #00a2ff;
-        }
-
-        select.calc-input option {
-            background: #020a14;
-        }
-
-        .btn-calculate {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #00a2ff, #1e90ff);
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            font-family: 'Exo 2', sans-serif;
-            font-size: 17px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 18px;
-            transition: 0.2s;
-            letter-spacing: 0.5px;
-        }
-
-        .btn-calculate:hover {
-            opacity: 0.88;
-            transform: translateY(-1px);
-        }
-
-        /* Result box */
-        .result-box {
-            display: none;
-            margin-top: 24px;
-            background: #020a14;
-            border: 1px solid #0f2540;
-            border-left: 4px solid #00a2ff;
-            border-radius: 0 12px 12px 0;
-            padding: 20px 22px;
-        }
-
-        .result-box.visible {
-            display: block;
-            animation: fadeUp 0.3s ease;
-        }
-
-        .result-box .r-label {
-            font-size: 12px;
-            color: #3a5a80;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-        }
-
-        .result-box .r-val {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 26px;
-            color: #00a2ff;
-            font-weight: bold;
-        }
-
-        .result-box .r-steps {
-            margin-top: 14px;
-            border-top: 1px solid #0f2540;
-            padding-top: 12px;
-        }
-
-        .result-box .r-steps p {
-            font-size: 14px;
-            color: #7a90b0;
-            line-height: 1.8;
-            font-family: 'Share Tech Mono', monospace;
-        }
-
-        .result-box .r-steps span {
-            color: #00aaff;
-        }
-
-        /* Divider between form sections */
-        .section-divider {
-            border: none;
-            border-top: 1px solid #0f2540;
-            margin: 26px 0;
-        }
-
-        /* ═══════════════════════════════════════════
-           UNIT CONVERTER — two-col layout
-        ═══════════════════════════════════════════ */
-        .converter-row {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: end;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .arrow-btn {
-            padding: 12px 14px;
-            background: #0d1e30;
-            border: 1px solid #0f2540;
-            border-radius: 10px;
-            color: #00a2ff;
-            font-size: 20px;
-            cursor: pointer;
-            transition: 0.2s;
-            margin-bottom: 0;
-        }
-
-        .arrow-btn:hover {
-            background: #152a42;
-        }
-
-        /* ═══════════════════════════════════════════
-           MATRIX CALC
-        ═══════════════════════════════════════════ */
-        .matrix-wrap {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 16px;
-        }
-
-        .matrix-block {
-            text-align: center;
-        }
-
-        .matrix-block .m-title {
-            color: #00aaff;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .matrix-grid {
-            display: inline-grid;
-            gap: 6px;
-        }
-
-        .matrix-grid input {
-            width: 58px;
-            background: #020a14;
-            border: 1px solid #0f2540;
-            border-radius: 8px;
-            padding: 8px;
-            color: #c8d8f0;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 15px;
-            text-align: center;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .matrix-grid input:focus {
-            border-color: #00a2ff;
-        }
-
-        .matrix-op {
-            display: flex;
-            align-items: center;
-            font-size: 32px;
-            color: #00a2ff;
-            padding: 0 4px;
-            margin-top: 28px;
-        }
-
-        .matrix-result-grid {
-            display: inline-grid;
-            gap: 6px;
-            pointer-events: none;
-        }
-
-        .matrix-result-grid span {
-            width: 58px;
-            height: 36px;
-            background: #0d1e30;
-            border: 1px solid #0f2540;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 15px;
-            color: #00a2ff;
-        }
-
-        /* ═══════════════════════════════════════════
-           STAT CALCULATOR
-        ═══════════════════════════════════════════ */
-        .stat-results {
-            display: none;
-            margin-top: 24px;
-            display: none;
-        }
-
-        .stat-results.visible {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            animation: fadeUp 0.3s ease;
-        }
-
-        .stat-chip {
-            background: #020a14;
-            border: 1px solid #0f2540;
-            border-radius: 12px;
-            padding: 14px 18px;
-        }
-
-        .stat-chip .sc-label {
-            font-size: 12px;
-            color: #3a5a80;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 4px;
-        }
-
-        .stat-chip .sc-val {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 22px;
-            color: #00a2ff;
-        }
-
-        /* ═══════════════════════════════════════════
-           EQUATION SOLVER (quadratic)
-        ═══════════════════════════════════════════ */
-        .eq-display {
-            background: #020a14;
-            border: 1px solid #0f2540;
-            border-radius: 12px;
-            padding: 14px 20px;
-            text-align: center;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 22px;
-            color: #00aaff;
-            margin-bottom: 22px;
-            letter-spacing: 1px;
-        }
-
-        /* ═══════════════════════════════════════════
-           ERROR
-        ═══════════════════════════════════════════ */
-        .err {
-            color: #00a2ff !important;
-            font-size: 16px !important;
-        }
-
-        /* ═══════════════════════════════════════════
-           RESPONSIVE
-        ═══════════════════════════════════════════ */
-        @media (max-width: 600px) {
-            .calc-card {
-                padding: 24px 18px 30px;
-            }
-
-            .btn-grid button {
-                font-size: 16px;
-                padding: 16px 0;
-            }
-
-            .field-group {
-                grid-template-columns: 1fr;
-            }
-
-            .field-group.triple {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .stat-results.visible {
-                grid-template-columns: 1fr;
-            }
-
-            .page-hero h2 {
-                font-size: 32px;
-            }
-
-            .converter-row {
-                grid-template-columns: 1fr;
-            }
-
-            .arrow-btn {
-                display: none;
-            }
-        }
-
-.calc-card,
-.calc-panel {
+html body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #17194f;
+  background:
+    radial-gradient(circle at 10% 14%, rgba(70, 86, 220, 0.12), transparent 36%),
+    radial-gradient(circle at 90% 8%, rgba(124, 147, 255, 0.14), transparent 34%),
+    #f4f6fb;
+  min-height: 100vh;
+}
+
+.calc-page {
+  padding: 0 20px 76px;
+}
+
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  max-width: 1040px;
+  margin: 34px auto 28px;
+  padding: 46px 24px;
+  border-radius: 22px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(120deg, #11143f 0%, #17194f 55%, #343cba 100%);
+  box-shadow: 0 14px 36px rgba(17, 20, 63, 0.18);
+}
+
+.calc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #eef1ff;
+  margin-bottom: 12px;
+}
+
+.page-hero h2 {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 850;
+  letter-spacing: -0.8px;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.page-hero h2 em {
+  color: #93c5fd;
+  font-style: normal;
+}
+
+.page-hero p {
+  color: #dce3ff;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.calc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1040px;
+  margin: 0 auto 32px;
+}
+
+.ctab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 2px solid #343cba;
   background: #ffffff;
-  color: #0f172a;
-  border: 1px solid rgba(11, 31, 58, 0.12);
-  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.08);
+  color: #17194f;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(23, 25, 79, 0.06);
+  transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ctab:hover {
+  transform: translateY(-2px);
+  background: #eef0ff;
+  box-shadow: 0 10px 20px rgba(52, 60, 186, 0.16);
+}
+
+.ctab.active {
+  background: linear-gradient(120deg, #17194f, #343cba);
+  border-color: #343cba;
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(52, 60, 186, 0.28);
+}
+
+.calc-panel {
+  display: none;
+}
+
+.calc-panel.active {
+  display: block;
+  animation: calcFadeIn 0.22s ease;
+}
+
+@keyframes calcFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.calc-card {
+  background: #ffffff;
+  color: #17194f;
+  border: 1px solid #dfe4f2;
+  border-radius: 20px;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 32px 34px 36px;
+  box-shadow: 0 12px 32px rgba(23, 25, 79, 0.09);
+}
+
+.calc-card.matrix-card {
+  max-width: 920px;
+}
+
+.calc-card h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #17194f;
+  margin-bottom: 4px;
+}
+
+.calc-card .desc {
+  color: #475569;
+  font-size: 0.96rem;
+  margin-bottom: 22px;
+}
+
+.display-wrap {
+  background: #11143f;
+  border: 2px solid #343cba;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  text-align: right;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.display-expr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  color: #b8c4ff;
+  min-height: 22px;
+  word-break: break-all;
+}
+
+.display-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  word-break: break-all;
+}
+
+.sci-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sci-mode-btn {
+  border: 2px solid #343cba;
+  background: #f4f6fb;
+  color: #17194f;
+  border-radius: 999px;
+  padding: 5px 16px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sci-mode-btn.active {
+  background: #343cba;
+  color: #ffffff;
+}
+
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn-grid.sci-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.btn-grid button {
+  font-size: 1.08rem;
+  font-weight: 800;
+  padding: 15px 6px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.btn-grid button:active {
+  transform: scale(0.96);
+}
+
+.btn-num {
+  background: #f4f6fb;
+  color: #17194f;
+  border: 2px solid #c7d0ea;
+}
+
+.btn-num:hover {
+  background: #e6ebff;
+  border-color: #343cba;
+}
+
+.btn-op {
+  background: #343cba;
+  color: #ffffff;
+  border: 2px solid #343cba;
+}
+
+.btn-op:hover {
+  background: #17194f;
+  border-color: #17194f;
+}
+
+.btn-fn {
+  background: #eef0ff;
+  color: #17194f;
+  border: 2px solid #4656dc;
+  font-size: 0.96rem;
+}
+
+.btn-fn:hover {
+  background: #dce2ff;
+}
+
+.btn-clear {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #dc2626;
+}
+
+.btn-clear:hover {
+  background: #fecaca;
+}
+
+.btn-eq {
+  background: linear-gradient(120deg, #17194f, #4656dc);
+  color: #ffffff;
+  border: 2px solid #17194f;
+  box-shadow: 0 6px 16px rgba(52, 60, 186, 0.28);
+}
+
+.btn-eq:hover {
+  filter: brightness(1.08);
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.field-group.triple {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.field-group.quad-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+label.field-label {
+  display: block;
+  color: #17194f;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+input.calc-input,
+select.calc-input {
+  width: 100%;
+  background: #f8faff;
+  border: 2px solid #c7d0ea;
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: #17194f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+}
+
+input.calc-input:focus,
+select.calc-input:focus {
+  border-color: #343cba;
+  box-shadow: 0 0 0 3px rgba(70, 86, 220, 0.2);
+}
+
+.btn-calculate {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(120deg, #17194f, #343cba);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 16px;
+  box-shadow: 0 8px 20px rgba(52, 60, 186, 0.24);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.btn-calculate:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+
+.result-box {
+  display: none;
+  margin-top: 20px;
+  background: #f4f6fb;
+  border: 1px solid #d5dcf2;
+  border-left: 5px solid #343cba;
+  border-radius: 0 14px 14px 0;
+  padding: 18px 20px;
+  color: #17194f;
+}
+
+.result-box.visible {
+  display: block;
+  animation: calcFadeIn 0.22s ease;
+}
+
+.result-box .r-label {
+  font-size: 0.78rem;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.result-box .r-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.35rem;
+  color: #17194f;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.result-box .r-steps {
+  margin-top: 12px;
+  border-top: 1px solid #dce2f4;
+  padding-top: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.94rem;
+  color: #20243a;
+  line-height: 1.75;
+}
+
+.converter-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.arrow-btn {
+  padding: 10px 14px;
+  background: #eef0ff;
+  border: 2px solid #343cba;
+  border-radius: 12px;
+  color: #17194f;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.arrow-btn:hover {
+  background: #343cba;
+  color: #ffffff;
+}
+
+.stat-results {
+  display: none;
+  margin-top: 20px;
+}
+
+.stat-results.visible {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  animation: calcFadeIn 0.25s ease;
+}
+
+.stat-chip {
+  background: #f4f6fb;
+  border: 1px solid #dfe4f2;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.stat-chip .sc-label {
+  font-size: 0.76rem;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.stat-chip .sc-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #17194f;
+  word-break: break-word;
+}
+
+.eq-display {
+  background: #eef0ff;
+  border: 2px solid #343cba;
+  border-radius: 14px;
+  padding: 14px 18px;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #17194f;
+  margin-bottom: 18px;
+}
+
+.matrix-wrap {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin: 18px 0 10px;
+}
+
+.matrix-block {
+  text-align: center;
+}
+
+.matrix-block .m-title {
+  color: #17194f;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.matrix-grid,
+.matrix-result-grid {
+  display: inline-grid;
+  gap: 6px;
+}
+
+.matrix-grid input {
+  width: 66px;
+  background: #f8faff;
+  border: 2px solid #c7d0ea;
+  border-radius: 8px;
+  padding: 8px 6px;
+  color: #17194f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+.matrix-grid input:focus {
+  border-color: #343cba;
+}
+
+.matrix-op {
+  display: flex;
+  align-items: center;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #343cba;
+  padding-top: 34px;
+}
+
+.matrix-result-grid span {
+  min-width: 66px;
+  height: 40px;
+  padding: 0 8px;
+  background: #eef0ff;
+  border: 2px solid #343cba;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #17194f;
+}
+
+@media (max-width: 720px) {
+  .calc-card {
+    padding: 22px 16px 26px;
+  }
+
+  .btn-grid.sci-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .field-group,
+  .field-group.triple,
+  .field-group.quad-grid,
+  .stat-results.visible,
+  .converter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .arrow-btn {
+    justify-self: center;
+  }
 }

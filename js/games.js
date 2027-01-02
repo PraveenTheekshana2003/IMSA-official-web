@@ -84,7 +84,20 @@ function graph(el) {
     if (i >= total) { const b = best("graph", sc); return el.innerHTML = `<div class="g-big">🏁 ${sc} / ${total}</div><p>Best: <b>${b}</b></p><div class="g-row"><button class="g-btn" id="re">Play again</button></div>`, el.querySelector("#re").onclick = () => graph(el); }
     const k = keys[i], o = shuf([k, ...shuf(keys.filter(x => x != k)).slice(0, 3)]);
     el.innerHTML = `<div class="g-bar"><span>Question ${i + 1} / ${total}</span><span>Score: <b>${sc}</b></span></div><p>Which function is this graph?</p><img class="g-img" src="images/${k}.png" alt="graph"><div class="g-opts">${o.map(x => `<button class="g-btn ghost" data-k="${x}">${GR[x]}</button>`).join("")}</div><div class="g-msg" id="m"></div>`;
-    el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const ok = b.dataset.k == k; if (ok) sc++; el.querySelectorAll("[data-k]").forEach(x => { x.disabled = true; if (x.dataset.k == k) x.style.background = "#2e7d32"; }); if (!ok) b.style.background = "#e53935"; el.querySelector("#m").textContent = ok ? "✅ Correct!" : "❌ It was " + GR[k]; i++; setTimeout(next, 1100); });
+    el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+      const ok = b.dataset.k == k;
+      if (ok) sc++;
+      el.querySelectorAll("[data-k]").forEach(x => {
+        x.disabled = true;
+        if (x.dataset.k == k) x.classList.add("ans-ok");
+      });
+      if (!ok) b.classList.add("ans-bad");
+      const m = el.querySelector("#m");
+      m.className = ok ? "g-msg ok" : "g-msg bad";
+      m.textContent = ok ? "✅ Correct!" : "❌ It was " + GR[k];
+      i++;
+      setTimeout(next, 1100);
+    });
   }; next();
 }
 
@@ -99,19 +112,19 @@ function wordle(el) {
     el.innerHTML = `<p>Guess the hidden <b>8-character</b> equation in 6 tries. 🟩 right place · 🟨 wrong place · ⬛ not in it.</p><div class="wd">${rs.join("")}</div><div class="g-msg" id="m"></div><div class="kb">${keys.map(k => `<button class="${st[k] || ""}" data-k="${k}">${sh(k)}</button>`).join("")}<button class="w" data-k="Del">⌫</button><button class="w" data-k="Enter">Enter</button></div>`;
     el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => key(b.dataset.k));
   };
-  const msg = t => { const m = el.querySelector("#m"); if (m) m.textContent = t; };
+  const msg = (t, cls = "") => { const m = el.querySelector("#m"); if (m) { m.className = cls ? `g-msg ${cls}` : "g-msg"; m.textContent = t; } };
   const key = k => {
     if (over) return;
     if (k == "Backspace" || k == "Del") cur = cur.slice(0, -1);
     else if (k == "Enter") {
-      if (cur.length < 8) return msg("Equation must be 8 characters.");
+      if (cur.length < 8) return msg("Equation must be 8 characters.", "bad");
       const [l, r, ...x] = cur.split("="); let ok = false; try { ok = !x.length && r !== undefined && /^[\d+\-*/]+$/.test(l) && /^\d+$/.test(r) && Math.abs(Function("return " + l)() - +r) < 1e-9; } catch (e) { }
-      if (!ok) return msg("That is not a true equation.");
+      if (!ok) return msg("That is not a true equation.", "bad");
       const c = Array(8).fill("x"), left = {}; for (let i = 0; i < 8; i++) if (cur[i] == ans[i]) c[i] = "g"; else left[ans[i]] = (left[ans[i]] || 0) + 1;
       for (let i = 0; i < 8; i++) if (c[i] != "g" && left[cur[i]] > 0) { c[i] = "y"; left[cur[i]]--; }
       for (let i = 0; i < 8; i++) { const p = st[cur[i]]; if (p != "g" && !(p == "y" && c[i] == "x")) st[cur[i]] = c[i]; }
       rows.push({ w: cur, c }); const win = cur == ans; cur = ""; draw();
-      if (win || rows.length == 6) { over = true; msg(win ? "🎉 You got it!" : "The equation was " + ans.replace("*", "×").replace("/", "÷")); const b = el.querySelector("#m"); b.insertAdjacentHTML("afterend", `<div class="g-row"><button class="g-btn" id="re">New puzzle</button></div>`); el.querySelector("#re").onclick = () => wordle(el); }
+      if (win || rows.length == 6) { over = true; msg(win ? "🎉 You got it!" : "The equation was " + ans.replace("*", "×").replace("/", "÷"), win ? "ok" : "bad"); const b = el.querySelector("#m"); b.insertAdjacentHTML("afterend", `<div class="g-row"><button class="g-btn" id="re">New puzzle</button></div>`); el.querySelector("#re").onclick = () => wordle(el); }
       return;
     } else if (keys.includes(k) && cur.length < 8) cur += k;
     draw();

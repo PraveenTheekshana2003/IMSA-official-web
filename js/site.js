@@ -173,3 +173,12 @@
     boot();
   }
 })();
+
+/* IMSA_REVEAL_SAFEGUARD: guarantee no section stays stuck at opacity 0 */
+window.addEventListener("load", () => {
+  document.querySelectorAll(".imsa-reveal, [data-reveal], .reveal").forEach((el) => {
+    el.classList.add("is-visible", "revealed", "active");
+    el.style.opacity = "1";
+    el.style.filter = "none";
+  });
+});

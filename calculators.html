@@ -4,14 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IMSA</title>
+    <title>IMSA – Calculators</title>
     <link rel="icon" href="images/imsa-logo.jpg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/calculators.css">
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/calculators.css">
 </head>
 
 <body>
@@ -25,89 +24,225 @@
                     <small>Industrial Mathematics Students' Association · RUSL</small>
                 </span>
             </a>
-            <button class="imsa-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="imsaNavLinks">
+            <button class="imsa-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
+                aria-controls="imsaNavLinks">
                 <i class="bi bi-list"></i>
             </button>
-            <nav class="imsa-nav-links" id="imsaNavLinks" aria-label="Primary navigation">
-                <a class="nav-link" href="index.html">Home</a>
-                <a class="nav-link" href="topics.html">Topics</a>
-                <a class="nav-link" href="practice.html">Practice</a>
-                <a class="nav-link" href="games.html">Games</a>
-                <a class="nav-link active" href="calculators.html">Calculators</a>
-                <a class="nav-link" href="articles.html">Articles</a>
-                <a class="nav-link" href="about.html">About Us</a>
-                <a class="nav-link" href="admin.html">Admin</a>
-            </nav>
+      <nav class="imsa-nav-links" id="imsaNavLinks" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="topics.html">Topics</a>
+        <a class="nav-link" href="practice.html">Practice</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="calculators.html">Calculators</a>
+        <a class="nav-link" href="articles.html">Articles</a>
+        <a class="nav-link" href="about.html">About Us</a>
+        <a class="nav-link" href="admin.html">Admin</a>
+      </nav>
         </div>
     </header>
 
     <div class="calc-page">
         <div class="page-hero">
-            <h2>Smart Calculators</h2>
-            <p>Powerful tools to solve, convert, and visualize mathematics instantly.</p>
+            <span class="calc-pill"><i class="bi bi-calculator"></i> IMSA Computation Suite</span>
+            <h2>Smart <em>Calculators</em></h2>
+            <p>Powerful tools to solve, convert, and analyze mathematics instantly.</p>
         </div>
 
-        <div class="calc-tabs">
-            <button class="ctab active" onclick="switchCalc('standard', this)"><span class="icon">🖩</span> Standard</button>
-            <button class="ctab" onclick="switchCalc('quadratic', this)"><span class="icon">📈</span> Quadratic</button>
-            <button class="ctab" onclick="switchCalc('geometry', this)"><span class="icon">📐</span> Geometry</button>
-            <button class="ctab" onclick="switchCalc('stats', this)"><span class="icon">📊</span> Statistics</button>
-            <button class="ctab" onclick="switchCalc('converter', this)"><span class="icon">🔄</span> Unit Converter</button>
-            <button class="ctab" onclick="switchCalc('matrix', this)"><span class="icon">🔢</span> Matrix</button>
+        <div class="calc-tabs" role="tablist" aria-label="Calculator modes">
+            <button class="ctab active" data-calc="standard" type="button"><span class="icon">🖩</span> Standard</button>
+            <button class="ctab" data-calc="scientific" type="button"><span class="icon">🔬</span> Scientific</button>
+            <button class="ctab" data-calc="quadratic" type="button"><span class="icon">📈</span> Quadratic &amp; Cubic</button>
+            <button class="ctab" data-calc="geometry" type="button"><span class="icon">📐</span> Geometry</button>
+            <button class="ctab" data-calc="stats" type="button"><span class="icon">📊</span> Statistics</button>
+            <button class="ctab" data-calc="converter" type="button"><span class="icon">🔄</span> Unit Converter</button>
+            <button class="ctab" data-calc="matrix" type="button"><span class="icon">🔢</span> Matrix</button>
         </div>
 
         <div class="calc-panel active" id="panel-standard">
             <div class="calc-card">
-                <h3>Standard Calculator</h3><p class="desc">Basic arithmetic operations.</p>
-                <div class="display-wrap"><div class="display-expr" id="std-expr"></div><div class="display-val" id="std-display">0</div></div>
+                <h3>Standard Calculator</h3>
+                <p class="desc">Basic arithmetic operations.</p>
+                <div class="display-wrap">
+                    <div class="display-expr" id="std-expr"></div>
+                    <div class="display-val" id="std-display">0</div>
+                </div>
                 <div class="btn-grid">
-                    <button class="btn-clear" onclick="stdClear()">AC</button><button class="btn-fn" onclick="stdToggleSign()">+/−</button><button class="btn-fn" onclick="stdPercent()">%</button><button class="btn-op" onclick="stdOp('/')">÷</button>
-                    <button class="btn-num" onclick="stdNum('7')">7</button><button class="btn-num" onclick="stdNum('8')">8</button><button class="btn-num" onclick="stdNum('9')">9</button><button class="btn-op" onclick="stdOp('*')">×</button>
-                    <button class="btn-num" onclick="stdNum('4')">4</button><button class="btn-num" onclick="stdNum('5')">5</button><button class="btn-num" onclick="stdNum('6')">6</button><button class="btn-op" onclick="stdOp('-')">−</button>
-                    <button class="btn-num" onclick="stdNum('1')">1</button><button class="btn-num" onclick="stdNum('2')">2</button><button class="btn-num" onclick="stdNum('3')">3</button><button class="btn-op" onclick="stdOp('+')">+</button>
-                    <button class="btn-num" style="grid-column:span 2" onclick="stdNum('0')">0</button><button class="btn-num" onclick="stdDot()">.</button><button class="btn-eq" style="grid-column:span 1" onclick="stdEquals()">=</button>
+                    <button class="btn-clear" data-std="clear" type="button">AC</button>
+                    <button class="btn-fn" data-std="sign" type="button">+/−</button>
+                    <button class="btn-fn" data-std="pct" type="button">%</button>
+                    <button class="btn-op" data-std="op" data-val="/" type="button">÷</button>
+
+                    <button class="btn-num" data-std="num" data-val="7" type="button">7</button>
+                    <button class="btn-num" data-std="num" data-val="8" type="button">8</button>
+                    <button class="btn-num" data-std="num" data-val="9" type="button">9</button>
+                    <button class="btn-op" data-std="op" data-val="*" type="button">×</button>
+
+                    <button class="btn-num" data-std="num" data-val="4" type="button">4</button>
+                    <button class="btn-num" data-std="num" data-val="5" type="button">5</button>
+                    <button class="btn-num" data-std="num" data-val="6" type="button">6</button>
+                    <button class="btn-op" data-std="op" data-val="-" type="button">−</button>
+
+                    <button class="btn-num" data-std="num" data-val="1" type="button">1</button>
+                    <button class="btn-num" data-std="num" data-val="2" type="button">2</button>
+                    <button class="btn-num" data-std="num" data-val="3" type="button">3</button>
+                    <button class="btn-op" data-std="op" data-val="+" type="button">+</button>
+
+                    <button class="btn-num span-2" data-std="num" data-val="0" type="button">0</button>
+                    <button class="btn-num" data-std="dot" type="button">.</button>
+                    <button class="btn-eq" data-std="eq" type="button">=</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="calc-panel" id="panel-scientific">
+            <div class="calc-card">
+                <h3>Scientific Calculator</h3>
+                <p class="desc">Trigonometry, logarithms, powers, roots, constants, and factorials.</p>
+                <div class="sci-toolbar">
+                    <button class="sci-mode-btn active" id="sci-deg-btn" type="button">DEG</button>
+                    <button class="sci-mode-btn" id="sci-rad-btn" type="button">RAD</button>
+                </div>
+                <div class="display-wrap">
+                    <div class="display-expr" id="sci-expr"></div>
+                    <div class="display-val" id="sci-display">0</div>
+                </div>
+                <div class="btn-grid sci-grid">
+                    <button class="btn-fn" data-sci="fn" data-val="sin(" type="button">sin</button>
+                    <button class="btn-fn" data-sci="fn" data-val="cos(" type="button">cos</button>
+                    <button class="btn-fn" data-sci="fn" data-val="tan(" type="button">tan</button>
+                    <button class="btn-fn" data-sci="fn" data-val="sqrt(" type="button">√</button>
+                    <button class="btn-clear" data-sci="clear" type="button">AC</button>
+
+                    <button class="btn-fn" data-sci="fn" data-val="asin(" type="button">sin⁻¹</button>
+                    <button class="btn-fn" data-sci="fn" data-val="acos(" type="button">cos⁻¹</button>
+                    <button class="btn-fn" data-sci="fn" data-val="atan(" type="button">tan⁻¹</button>
+                    <button class="btn-fn" data-sci="fn" data-val="cbrt(" type="button">∛</button>
+                    <button class="btn-fn" data-sci="back" type="button">⌫</button>
+
+                    <button class="btn-fn" data-sci="fn" data-val="log(" type="button">log₁₀</button>
+                    <button class="btn-fn" data-sci="fn" data-val="ln(" type="button">ln</button>
+                    <button class="btn-fn" data-sci="fn" data-val="exp(" type="button">eˣ</button>
+                    <button class="btn-fn" data-sci="raw" data-val="^" type="button">xʸ</button>
+                    <button class="btn-fn" data-sci="fact" type="button">n!</button>
+
+                    <button class="btn-fn" data-sci="raw" data-val="(" type="button">(</button>
+                    <button class="btn-fn" data-sci="raw" data-val=")" type="button">)</button>
+                    <button class="btn-fn" data-sci="raw" data-val="π" type="button">π</button>
+                    <button class="btn-fn" data-sci="raw" data-val="e" type="button">e</button>
+                    <button class="btn-op" data-sci="raw" data-val="/" type="button">÷</button>
+
+                    <button class="btn-num" data-sci="raw" data-val="7" type="button">7</button>
+                    <button class="btn-num" data-sci="raw" data-val="8" type="button">8</button>
+                    <button class="btn-num" data-sci="raw" data-val="9" type="button">9</button>
+                    <button class="btn-fn" data-sci="sq" type="button">x²</button>
+                    <button class="btn-op" data-sci="raw" data-val="*" type="button">×</button>
+
+                    <button class="btn-num" data-sci="raw" data-val="4" type="button">4</button>
+                    <button class="btn-num" data-sci="raw" data-val="5" type="button">5</button>
+                    <button class="btn-num" data-sci="raw" data-val="6" type="button">6</button>
+                    <button class="btn-fn" data-sci="inv" type="button">1/x</button>
+                    <button class="btn-op" data-sci="raw" data-val="-" type="button">−</button>
+
+                    <button class="btn-num" data-sci="raw" data-val="1" type="button">1</button>
+                    <button class="btn-num" data-sci="raw" data-val="2" type="button">2</button>
+                    <button class="btn-num" data-sci="raw" data-val="3" type="button">3</button>
+                    <button class="btn-fn" data-sci="abs" type="button">|x|</button>
+                    <button class="btn-op" data-sci="raw" data-val="+" type="button">+</button>
+
+                    <button class="btn-num span-2" data-sci="raw" data-val="0" type="button">0</button>
+                    <button class="btn-num" data-sci="raw" data-val="." type="button">.</button>
+                    <button class="btn-eq span-2" data-sci="eq" type="button">=</button>
                 </div>
             </div>
         </div>
 
         <div class="calc-panel" id="panel-quadratic">
             <div class="calc-card">
-                <h3>Quadratic Equation Solver</h3><p class="desc">Solve ax² + bx + c = 0 using the quadratic formula.</p>
+                <h3>Quadratic &amp; Cubic Equation Solver</h3>
+                <p class="desc">Find roots of x² equations (ax² + bx + c = 0) or x³ equations (ax³ + bx² + cx + d = 0).</p>
+
+                <label class="field-label" for="poly-degree">Equation Degree</label>
+                <select class="calc-input mb-3" id="poly-degree">
+                    <option value="2">Degree 2 — Quadratic (ax² + bx + c = 0)</option>
+                    <option value="3">Degree 3 — Cubic (ax³ + bx² + cx + d = 0)</option>
+                </select>
+
                 <div class="eq-display" id="quad-eq">ax² + bx + c = 0</div>
-                <div class="field-group triple">
-                    <div><label class="field-label">a (x² coefficient)</label><input class="calc-input" id="quad-a" type="number" placeholder="e.g. 1" oninput="updateQuadDisplay()"></div>
-                    <div><label class="field-label">b (x coefficient)</label><input class="calc-input" id="quad-b" type="number" placeholder="e.g. −5" oninput="updateQuadDisplay()"></div>
-                    <div><label class="field-label">c (constant)</label><input class="calc-input" id="quad-c" type="number" placeholder="e.g. 6" oninput="updateQuadDisplay()"></div>
+
+                <div class="field-group triple" id="poly-coeffs-2">
+                    <div>
+                        <label class="field-label" for="quad-a">a (x²)</label>
+                        <input class="calc-input" id="quad-a" type="number" step="any" placeholder="e.g. 1">
+                    </div>
+                    <div>
+                        <label class="field-label" for="quad-b">b (x)</label>
+                        <input class="calc-input" id="quad-b" type="number" step="any" placeholder="e.g. -5">
+                    </div>
+                    <div>
+                        <label class="field-label" for="quad-c">c (const)</label>
+                        <input class="calc-input" id="quad-c" type="number" step="any" placeholder="e.g. 6">
+                    </div>
                 </div>
-                <button class="btn-calculate" onclick="solveQuadratic()">Solve Equation</button>
+
+                <div class="field-group quad-grid d-none" id="poly-coeffs-3">
+                    <div>
+                        <label class="field-label" for="cubic-a">a (x³)</label>
+                        <input class="calc-input" id="cubic-a" type="number" step="any" placeholder="e.g. 1">
+                    </div>
+                    <div>
+                        <label class="field-label" for="cubic-b">b (x²)</label>
+                        <input class="calc-input" id="cubic-b" type="number" step="any" placeholder="e.g. -6">
+                    </div>
+                    <div>
+                        <label class="field-label" for="cubic-c">c (x)</label>
+                        <input class="calc-input" id="cubic-c" type="number" step="any" placeholder="e.g. 11">
+                    </div>
+                    <div>
+                        <label class="field-label" for="cubic-d">d (const)</label>
+                        <input class="calc-input" id="cubic-d" type="number" step="any" placeholder="e.g. -6">
+                    </div>
+                </div>
+
+                <button class="btn-calculate" id="poly-solve-btn" type="button">Solve Equation</button>
                 <div class="result-box" id="quad-result"></div>
             </div>
         </div>
 
         <div class="calc-panel" id="panel-geometry">
             <div class="calc-card">
-                <h3>Geometry Calculator</h3><p class="desc">Areas, perimeters, volumes, and surface areas of common shapes.</p>
-                <label class="field-label">Select Shape</label>
-                <select class="calc-input" id="geo-shape" onchange="renderGeoForm()" style="margin-bottom:22px">
-                    <option value="circle">Circle</option><option value="rectangle">Rectangle</option><option value="triangle">Triangle</option><option value="sphere">Sphere</option><option value="cylinder">Cylinder</option><option value="cone">Cone</option><option value="cube">Cube</option>
+                <h3>Geometry Calculator</h3>
+                <p class="desc">Areas, perimeters, volumes, and surface areas of common shapes.</p>
+                <label class="field-label" for="geo-shape">Select Shape</label>
+                <select class="calc-input mb-3" id="geo-shape">
+                    <option value="circle">Circle</option>
+                    <option value="rectangle">Rectangle</option>
+                    <option value="triangle">Triangle</option>
+                    <option value="sphere">Sphere</option>
+                    <option value="cylinder">Cylinder</option>
+                    <option value="cone">Cone</option>
+                    <option value="cube">Cube</option>
                 </select>
                 <div id="geo-form"></div>
-                <button class="btn-calculate" onclick="calcGeometry()">Calculate</button>
+                <button class="btn-calculate" id="geo-calc-btn" type="button">Calculate</button>
                 <div class="result-box" id="geo-result"></div>
             </div>
         </div>
 
         <div class="calc-panel" id="panel-stats">
             <div class="calc-card">
-                <h3>Statistics Calculator</h3><p class="desc">Enter comma-separated numbers to compute key statistics.</p>
-                <label class="field-label">Data Set</label><input class="calc-input" id="stat-input" type="text" placeholder="e.g. 4, 8, 15, 16, 23, 42">
-                <button class="btn-calculate" onclick="calcStats()">Analyse Data</button>
+                <h3>Statistics Calculator</h3>
+                <p class="desc">Enter comma- or space-separated numbers to compute key statistics including IQR.</p>
+                <label class="field-label" for="stat-input">Data Set</label>
+                <input class="calc-input" id="stat-input" type="text" placeholder="e.g. 4, 8, 15, 16, 23, 42">
+                <button class="btn-calculate" id="stat-calc-btn" type="button">Analyse Data</button>
                 <div class="stat-results" id="stat-results">
                     <div class="stat-chip"><div class="sc-label">Count (n)</div><div class="sc-val" id="s-count">—</div></div>
                     <div class="stat-chip"><div class="sc-label">Sum</div><div class="sc-val" id="s-sum">—</div></div>
                     <div class="stat-chip"><div class="sc-label">Mean</div><div class="sc-val" id="s-mean">—</div></div>
-                    <div class="stat-chip"><div class="sc-label">Median</div><div class="sc-val" id="s-median">—</div></div>
+                    <div class="stat-chip"><div class="sc-label">Median (Q2)</div><div class="sc-val" id="s-median">—</div></div>
                     <div class="stat-chip"><div class="sc-label">Mode</div><div class="sc-val" id="s-mode">—</div></div>
+                    <div class="stat-chip"><div class="sc-label">IQR (Q3 − Q1)</div><div class="sc-val" id="s-iqr">—</div></div>
+                    <div class="stat-chip"><div class="sc-label">Q1 / Q3</div><div class="sc-val" id="s-q1q3">—</div></div>
                     <div class="stat-chip"><div class="sc-label">Range</div><div class="sc-val" id="s-range">—</div></div>
                     <div class="stat-chip"><div class="sc-label">Std Deviation (σ)</div><div class="sc-val" id="s-std">—</div></div>
                     <div class="stat-chip"><div class="sc-label">Variance (σ²)</div><div class="sc-val" id="s-var">—</div></div>
@@ -119,183 +254,133 @@
 
         <div class="calc-panel" id="panel-converter">
             <div class="calc-card">
-                <h3>Unit Converter</h3><p class="desc">Convert between common units of measurement.</p>
-                <label class="field-label">Category</label>
-                <select class="calc-input" id="conv-cat" onchange="renderConverterUnits()" style="margin-bottom:18px">
-                    <option value="length">Length</option><option value="mass">Mass / Weight</option><option value="temp">Temperature</option><option value="area">Area</option><option value="volume">Volume</option><option value="speed">Speed</option><option value="time">Time</option><option value="data">Digital Data</option>
+                <h3>Unit Converter</h3>
+                <p class="desc">Convert between common units of measurement.</p>
+                <label class="field-label" for="conv-cat">Category</label>
+                <select class="calc-input mb-3" id="conv-cat">
+                    <option value="length">Length</option>
+                    <option value="mass">Mass / Weight</option>
+                    <option value="temp">Temperature</option>
+                    <option value="area">Area</option>
+                    <option value="volume">Volume</option>
+                    <option value="speed">Speed</option>
+                    <option value="time">Time</option>
+                    <option value="data">Digital Data</option>
                 </select>
                 <div class="converter-row">
-                    <div><label class="field-label">From</label><select class="calc-input" id="conv-from" onchange="doConvert()"></select></div>
-                    <button class="arrow-btn" onclick="swapUnits()">⇄</button>
-                    <div><label class="field-label">To</label><select class="calc-input" id="conv-to" onchange="doConvert()"></select></div>
+                    <div>
+                        <label class="field-label" for="conv-from">From</label>
+                        <select class="calc-input" id="conv-from"></select>
+                    </div>
+                    <button class="arrow-btn" id="conv-swap-btn" type="button" aria-label="Swap units">⇄</button>
+                    <div>
+                        <label class="field-label" for="conv-to">To</label>
+                        <select class="calc-input" id="conv-to"></select>
+                    </div>
                 </div>
-                <label class="field-label">Value</label><input class="calc-input" id="conv-val" type="number" placeholder="Enter value..." oninput="doConvert()">
+                <label class="field-label" for="conv-val">Value</label>
+                <input class="calc-input" id="conv-val" type="number" step="any" placeholder="Enter value...">
                 <div class="result-box" id="conv-result"></div>
             </div>
         </div>
 
         <div class="calc-panel" id="panel-matrix">
-            <div class="calc-card">
-                <h3>Matrix Calculator</h3><p class="desc">Add, subtract, or multiply two 2×2 matrices.</p>
-                <label class="field-label">Operation</label>
-                <select class="calc-input" id="mat-op" style="margin-bottom:22px">
-                    <option value="add">Addition (A + B)</option><option value="sub">Subtraction (A − B)</option><option value="mul">Multiplication (A × B)</option><option value="detA">Determinant of A</option><option value="detB">Determinant of B</option><option value="transpA">Transpose of A</option><option value="transpB">Transpose of B</option>
-                </select>
-                <div class="matrix-wrap">
-                    <div class="matrix-block"><div class="m-title">Matrix A</div><div class="matrix-grid" style="grid-template-columns:repeat(2,58px)"><input id="a00" value="1"><input id="a01" value="2"><input id="a10" value="3"><input id="a11" value="4"></div></div>
-                    <div class="matrix-op" id="mat-op-sym">+</div>
-                    <div class="matrix-block"><div class="m-title">Matrix B</div><div class="matrix-grid" style="grid-template-columns:repeat(2,58px)"><input id="b00" value="5"><input id="b01" value="6"><input id="b10" value="7"><input id="b11" value="8"></div></div>
-                    <div class="matrix-op">=</div>
-                    <div class="matrix-block"><div class="m-title" id="mat-res-title">Result</div><div class="matrix-grid" id="mat-result-grid" style="grid-template-columns:repeat(2,58px)"><span>—</span><span>—</span><span>—</span><span>—</span></div></div>
+            <div class="calc-card matrix-card">
+                <h3>Matrix Calculator</h3>
+                <p class="desc">Supports any dimensions (e.g., 2×2, 2×3, 3×3) for addition, subtraction, multiplication, determinant, inverse, and transpose.</p>
+
+                <div class="field-group triple">
+                    <div>
+                        <label class="field-label" for="mat-op">Operation</label>
+                        <select class="calc-input" id="mat-op">
+                            <option value="add">Addition (A + B)</option>
+                            <option value="sub">Subtraction (A − B)</option>
+                            <option value="mul">Multiplication (A × B)</option>
+                            <option value="detA">Determinant det(A)</option>
+                            <option value="invA">Inverse A⁻¹</option>
+                            <option value="transpA">Transpose Aᵀ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="mat-rows-a">Matrix A Rows</label>
+                        <input class="calc-input" id="mat-rows-a" type="number" min="1" max="6" value="2">
+                    </div>
+                    <div>
+                        <label class="field-label" for="mat-cols-a">Matrix A Cols</label>
+                        <input class="calc-input" id="mat-cols-a" type="number" min="1" max="6" value="2">
+                    </div>
                 </div>
-                <button class="btn-calculate" onclick="calcMatrix()">Calculate</button>
+
+                <div class="field-group" id="mat-b-dims">
+                    <div>
+                        <label class="field-label" for="mat-rows-b">Matrix B Rows</label>
+                        <input class="calc-input" id="mat-rows-b" type="number" min="1" max="6" value="2">
+                    </div>
+                    <div>
+                        <label class="field-label" for="mat-cols-b">Matrix B Cols</label>
+                        <input class="calc-input" id="mat-cols-b" type="number" min="1" max="6" value="2">
+                    </div>
+                </div>
+
+                <div class="matrix-wrap">
+                    <div class="matrix-block">
+                        <div class="m-title" id="mat-a-title">Matrix A</div>
+                        <div class="matrix-grid" id="mat-a-grid"></div>
+                    </div>
+                    <div class="matrix-op" id="mat-op-sym">+</div>
+                    <div class="matrix-block" id="mat-b-block">
+                        <div class="m-title" id="mat-b-title">Matrix B</div>
+                        <div class="matrix-grid" id="mat-b-grid"></div>
+                    </div>
+                    <div class="matrix-op">=</div>
+                    <div class="matrix-block">
+                        <div class="m-title" id="mat-res-title">Result</div>
+                        <div class="matrix-result-grid" id="mat-result-grid"></div>
+                    </div>
+                </div>
+
+                <button class="btn-calculate" id="mat-calc-btn" type="button">Calculate Matrix</button>
                 <div class="result-box" id="mat-extra"></div>
             </div>
         </div>
     </div>
 
-
-  <footer class="imsa-footer py-5">
-    <div class="container">
+  <footer class="imsa-footer">
+    <div class="container py-5">
       <div class="row g-4">
         <div class="col-lg-5">
           <div class="d-flex align-items-center gap-3 mb-3">
             <img src="images/imsa-logo.jpg" alt="IMSA Logo">
             <div>
               <h5 class="mb-0">IMSA</h5>
-              <small class="footer-muted">Industrial Mathematics Students' Association · RUSL</small>
+              <small>Industrial Mathematics Students' Association · RUSL</small>
             </div>
           </div>
-          <p class="footer-muted mb-0">Supporting students in industrial mathematics, computation, problem-solving, and collaborative research.</p>
+          <p class="footer-muted mb-0">Industrial Mathematics Students' Association, Rajarata University of Sri Lanka. Supporting students with structured topics, practice, games, calculators, and articles.</p>
         </div>
         <div class="col-6 col-lg-3">
           <h6>Explore</h6>
+          <a href="index.html">Home</a>
           <a href="topics.html">Topics</a>
           <a href="practice.html">Practice</a>
           <a href="games.html">Games</a>
-          <a href="calculators.html">Calculators</a>
         </div>
         <div class="col-6 col-lg-4">
-          <h6>Community</h6>
+          <h6>Resources</h6>
+          <a href="calculators.html">Calculators</a>
           <a href="articles.html">Articles</a>
           <a href="about.html">About Us</a>
           <a href="admin.html">Admin</a>
         </div>
       </div>
       <hr>
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small footer-muted">
-        <span>© 2026 Industrial Mathematics Students' Association (IMSA), Rajarata University of Sri Lanka.</span>
-        <span>Open learning hub</span>
-      </div>
+      <p class="footer-muted mb-0 small">&copy; <span id="imsaYear">2027</span> Industrial Mathematics Students' Association · Rajarata University of Sri Lanka.</p>
     </div>
   </footer>
 
-  <script>
-        function fmt(n, d = 6) { return (isNaN(n) || !isFinite(n)) ? 'Error' : parseFloat(n.toFixed(d)); }
-        function showResult(id, label, val, steps = '') {
-            const box = document.getElementById(id);
-            box.innerHTML = `<div class="r-label">${label}</div><div class="r-val">${val}</div>${steps ? `<div class="r-steps">${steps}</div>` : ''}`;
-            box.classList.add('visible');
-        }
-        function switchCalc(name, btn) {
-            document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
-            document.getElementById('panel-' + name).classList.add('active'); btn.classList.add('active');
-        }
-        let stdVal = '0', stdPrev = null, stdOper = null, stdFresh = false;
-        const stdD = () => document.getElementById('std-display'), stdE = () => document.getElementById('std-expr');
-        function stdNum(n) { stdVal = stdFresh ? n : (stdVal === '0' ? n : stdVal + n); stdFresh = false; stdD().textContent = stdVal; }
-        function stdDot() { if (stdFresh) { stdVal = '0.'; stdFresh = false; } else if (!stdVal.includes('.')) stdVal += '.'; stdD().textContent = stdVal; }
-        function stdOp(op) { if (stdPrev !== null && !stdFresh) stdEquals(true); stdPrev = parseFloat(stdVal); stdOper = op; stdFresh = true; stdE().textContent = `${stdPrev} ${({ '+': '+', '-': '−', '*': '×', '/': '÷' }[op])}`; }
-        function stdEquals(chain = false) {
-            if (stdPrev === null || stdOper === null) return;
-            const cur = parseFloat(stdVal);
-            let res = stdOper === '+' ? stdPrev + cur : stdOper === '-' ? stdPrev - cur : stdOper === '*' ? stdPrev * cur : (cur === 0 ? NaN : stdPrev / cur);
-            if (!chain) { stdE().textContent = `${stdPrev} ${({ '+': '+', '-': '−', '*': '×', '/': '÷' }[stdOper])} ${cur} =`; stdOper = null; stdPrev = null; }
-            stdVal = (isNaN(res) || !isFinite(res)) ? 'Error' : String(fmt(res)); stdD().textContent = stdVal; stdFresh = true;
-        }
-        function stdClear() { stdVal = '0'; stdPrev = null; stdOper = null; stdFresh = false; stdD().textContent = '0'; stdE().textContent = ''; }
-        function stdToggleSign() { stdVal = String(parseFloat(stdVal) * -1); stdD().textContent = stdVal; }
-        function stdPercent() { stdVal = String(parseFloat(stdVal) / 100); stdD().textContent = stdVal; }
-        function updateQuadDisplay() {
-            const a = document.getElementById('quad-a').value || 'a', b = document.getElementById('quad-b').value || 'b', c = document.getElementById('quad-c').value || 'c';
-            document.getElementById('quad-eq').textContent = `${a}x² + (${b})x + (${c}) = 0`;
-        }
-        function solveQuadratic() {
-            const a = parseFloat(document.getElementById('quad-a').value), b = parseFloat(document.getElementById('quad-b').value), c = parseFloat(document.getElementById('quad-c').value);
-            if (isNaN(a) || isNaN(b) || isNaN(c)) { showResult('quad-result', 'Error', 'Please fill all fields.'); return; }
-            if (a === 0) { showResult('quad-result', 'Error', 'Coefficient a cannot be 0.'); return; }
-            const disc = b * b - 4 * a * c;
-            if (disc > 0) showResult('quad-result', 'Two Real Roots', `x₁ = ${fmt((-b + Math.sqrt(disc)) / (2 * a))}, x₂ = ${fmt((-b - Math.sqrt(disc)) / (2 * a))}`);
-            else if (disc === 0) showResult('quad-result', 'One Repeated Root', `x = ${fmt(-b / (2 * a))}`);
-            else showResult('quad-result', 'Two Complex Roots', `x = ${fmt(-b / (2 * a))} ± ${fmt(Math.sqrt(-disc) / (2 * a))}i`);
-        }
-        const geoForms = {
-            circle: `<div class="field-group single"><div><label class="field-label">Radius (r)</label><input class="calc-input" id="g1" placeholder="e.g. 5"></div></div>`,
-            rectangle: `<div class="field-group"><div><label class="field-label">Length (l)</label><input class="calc-input" id="g1"></div><div><label class="field-label">Width (w)</label><input class="calc-input" id="g2"></div></div>`,
-            triangle: `<div class="field-group triple"><div><label class="field-label">a</label><input class="calc-input" id="g1"></div><div><label class="field-label">b</label><input class="calc-input" id="g2"></div><div><label class="field-label">c</label><input class="calc-input" id="g3"></div></div><div class="field-group single"><div><label class="field-label">Height</label><input class="calc-input" id="g4"></div></div>`,
-            sphere: `<div class="field-group single"><div><label class="field-label">Radius (r)</label><input class="calc-input" id="g1"></div></div>`,
-            cylinder: `<div class="field-group"><div><label class="field-label">r</label><input class="calc-input" id="g1"></div><div><label class="field-label">h</label><input class="calc-input" id="g2"></div></div>`,
-            cone: `<div class="field-group"><div><label class="field-label">r</label><input class="calc-input" id="g1"></div><div><label class="field-label">h</label><input class="calc-input" id="g2"></div></div>`,
-            cube: `<div class="field-group single"><div><label class="field-label">Side (a)</label><input class="calc-input" id="g1"></div></div>`,
-        };
-        function renderGeoForm() { document.getElementById('geo-form').innerHTML = geoForms[document.getElementById('geo-shape').value]; document.getElementById('geo-result').classList.remove('visible'); }
-        function calcGeometry() {
-            const shape = document.getElementById('geo-shape').value, g = i => parseFloat(document.getElementById('g' + i)?.value), pi = Math.PI;
-            let lines = [];
-            if (shape === 'circle') { const r = g(1); if (isNaN(r)) return; lines = [`Area = <span>${fmt(pi * r * r)}</span>`, `Circumference = <span>${fmt(2 * pi * r)}</span>`]; }
-            else if (shape === 'rectangle') { const l = g(1), w = g(2); if (isNaN(l) || isNaN(w)) return; lines = [`Area = <span>${fmt(l * w)}</span>`, `Perimeter = <span>${fmt(2 * (l + w))}</span>`]; }
-            else if (shape === 'sphere') { const r = g(1); if (isNaN(r)) return; lines = [`Volume = <span>${fmt((4 / 3) * pi * r ** 3)}</span>`, `Surface Area = <span>${fmt(4 * pi * r ** 2)}</span>`]; }
-            else if (shape === 'cube') { const a = g(1); if (isNaN(a)) return; lines = [`Volume = <span>${fmt(a ** 3)}</span>`, `Surface Area = <span>${fmt(6 * a ** 2)}</span>`]; }
-            showResult('geo-result', shape.toUpperCase(), '', '<p>' + lines.join('<br>') + '</p>');
-        }
-        function calcStats() {
-            const nums = document.getElementById('stat-input').value.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
-            if (nums.length < 2) return;
-            nums.sort((a, b) => a - b);
-            const n = nums.length, sum = nums.reduce((a, b) => a + b, 0), mean = sum / n;
-            const median = n % 2 === 0 ? (nums[n / 2 - 1] + nums[n / 2]) / 2 : nums[Math.floor(n / 2)];
-            const freq = {}; nums.forEach(v => freq[v] = (freq[v] || 0) + 1);
-            const maxF = Math.max(...Object.values(freq)), modes = Object.keys(freq).filter(k => freq[k] === maxF);
-            const variance = nums.reduce((s, v) => s + (v - mean) ** 2, 0) / n;
-            document.getElementById('s-count').textContent = n; document.getElementById('s-sum').textContent = fmt(sum);
-            document.getElementById('s-mean').textContent = fmt(mean); document.getElementById('s-median').textContent = fmt(median);
-            document.getElementById('s-mode').textContent = maxF === 1 ? 'None' : modes.join(', ');
-            document.getElementById('s-range').textContent = fmt(nums[n - 1] - nums[0]); document.getElementById('s-std').textContent = fmt(Math.sqrt(variance));
-            document.getElementById('s-var').textContent = fmt(variance); document.getElementById('s-min').textContent = nums[0]; document.getElementById('s-max').textContent = nums[n - 1];
-            document.getElementById('stat-results').classList.add('visible');
-        }
-        const convUnits = { length: ['m', 'km', 'cm', 'mm', 'mi', 'yd', 'ft', 'in'], mass: ['kg', 'g', 'mg', 't', 'lb', 'oz'], temp: ['°C', '°F', 'K'], area: ['m²', 'km²', 'cm²', 'acre', 'ha'], volume: ['L', 'mL', 'm³', 'gal'], speed: ['m/s', 'km/h', 'mph'], time: ['s', 'min', 'h', 'd'], data: ['b', 'B', 'KB', 'MB', 'GB', 'TB'] };
-        const convFactors = { length: [1, 1000, 0.01, 0.001, 1609.344, 0.9144, 0.3048, 0.0254], mass: [1, 0.001, 1e-6, 1000, 0.453592, 0.0283495], area: [1, 1e6, 0.0001, 4046.86, 10000], volume: [1, 0.001, 1000, 3.78541], speed: [1, 1 / 3.6, 0.44704], time: [1, 60, 3600, 86400], data: [1, 8, 8192, 8192 * 1024, 8192 * 1024 ** 2, 8192 * 1024 ** 3] };
-        function renderConverterUnits() {
-            const units = convUnits[document.getElementById('conv-cat').value];
-            ['conv-from', 'conv-to'].forEach((id, i) => { const sel = document.getElementById(id); sel.innerHTML = units.map((u, j) => `<option value="${j}">${u}</option>`).join(''); if (i === 1) sel.selectedIndex = 1; });
-            doConvert();
-        }
-        function swapUnits() { const f = document.getElementById('conv-from'), t = document.getElementById('conv-to'); [f.value, t.value] = [t.value, f.value]; doConvert(); }
-        function doConvert() {
-            const cat = document.getElementById('conv-cat').value, fi = +document.getElementById('conv-from').value, ti = +document.getElementById('conv-to').value, val = parseFloat(document.getElementById('conv-val').value);
-            if (isNaN(val)) return;
-            let res = cat === 'temp' ? (fi === 0 && ti === 1 ? val * 9 / 5 + 32 : fi === 0 && ti === 2 ? val + 273.15 : fi === 1 && ti === 0 ? (val - 32) * 5 / 9 : fi === 2 && ti === 0 ? val - 273.15 : val) : (val * convFactors[cat][fi]) / convFactors[cat][ti];
-            showResult('conv-result', `${val} ${convUnits[cat][fi]} =`, `${fmt(res, 8)} ${convUnits[cat][ti]}`);
-        }
-        function getMatrix(p) { return [[+document.getElementById(p + '00').value || 0, +document.getElementById(p + '01').value || 0], [+document.getElementById(p + '10').value || 0, +document.getElementById(p + '11').value || 0]]; }
-        function setMatrixResult(m, s = false) { const g = document.getElementById('mat-result-grid'); if (s) { g.style.gridTemplateColumns = '1fr'; g.innerHTML = `<span>${m}</span>`; return; } g.style.gridTemplateColumns = 'repeat(2,58px)'; g.innerHTML = m.flat().map(v => `<span>${fmt(v)}</span>`).join(''); }
-        function calcMatrix() {
-            const A = getMatrix('a'), B = getMatrix('b'), op = document.getElementById('mat-op').value;
-            if (op === 'add') setMatrixResult([[A[0][0] + B[0][0], A[0][1] + B[0][1]], [A[1][0] + B[1][0], A[1][1] + B[1][1]]]);
-            else if (op === 'sub') setMatrixResult([[A[0][0] - B[0][0], A[0][1] - B[0][1]], [A[1][0] - B[1][0], A[1][1] - B[1][1]]]);
-            else if (op === 'mul') setMatrixResult([[A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]], [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]]]);
-            else if (op === 'detA') setMatrixResult(fmt(A[0][0] * A[1][1] - A[0][1] * A[1][0]), true);
-            else if (op === 'detB') setMatrixResult(fmt(B[0][0] * B[1][1] - B[0][1] * B[1][0]), true);
-            else if (op === 'transpA') setMatrixResult([[A[0][0], A[1][0]], [A[0][1], A[1][1]]]);
-            else if (op === 'transpB') setMatrixResult([[B[0][0], B[1][0]], [B[0][1], B[1][1]]]);
-        }
-        renderGeoForm(); renderConverterUnits();
-    </script>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="js/site.js"></script>
+    <script src="js/calculators.js"></script>
 </body>
 
 </html>

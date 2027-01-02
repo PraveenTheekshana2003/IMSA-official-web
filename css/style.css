@@ -577,6 +577,32 @@ footer.imsa-footer {
   padding: 30px;
 }
 
+/* Shared Scroll-to-Top Button (matches About Us) */
+#scrollBtn {
+  display: none;
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--royal), var(--blue));
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(52, 60, 186, 0.3);
+  z-index: 999;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+#scrollBtn:hover {
+  transform: scale(1.15);
+  box-shadow: 0 10px 24px rgba(52, 60, 186, 0.45);
+}
+
 @media (max-width: 767px) {
   .hero {
     padding: 66px 0 58px;
@@ -668,4 +694,19 @@ footer.imsa-footer {
   font-weight: 400;
   letter-spacing: 2px;
   color: #bfc5ff;
+}
+
+@keyframes integralPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(70, 86, 220, 0.25));
+    transform: translateY(0px);
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(124, 147, 255, 0.55));
+    transform: translateY(-4px);
+  }
+}
+
+#integralOrbit {
+  animation: integralPulse 4.5s ease-in-out infinite;
 }

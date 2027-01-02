@@ -20,14 +20,15 @@
         </span>
       </a>
       <button class="imsa-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <nav class="imsa-nav-links" id="imsaNavLinks">
+      <nav class="imsa-nav-links" id="imsaNavLinks" aria-label="Primary navigation">
         <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link active" href="topics.html">Topics</a>
+        <a class="nav-link" href="topics.html">Topics</a>
         <a class="nav-link" href="practice.html">Practice</a>
         <a class="nav-link" href="games.html">Games</a>
         <a class="nav-link" href="calculators.html">Calculators</a>
         <a class="nav-link" href="articles.html">Articles</a>
-        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="about.html">About Us</a>
+        <a class="nav-link" href="admin.html">Admin</a>
       </nav>
     </div>
   </header>
@@ -37,7 +38,7 @@
       <div class="container">
         <span class="eyebrow">Curriculum Explorer</span>
         <h1 class="mt-2 mb-2 fw-bold">Subject Topics</h1>
-        <p class="mb-0 text-light opacity-75">
+        <p class="mb-0 text-white">
           Interactive glass cards for core undergraduate mathematics, statistics, and scientific computing modules.
         </p>
       </div>
@@ -170,6 +171,8 @@
     </section>
   </main>
 
+  <button id="scrollBtn" type="button" aria-label="Scroll to top">⮝</button>
+
   <div class="topic-modal-backdrop" id="topicModal" aria-hidden="true">
     <div class="topic-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="d-flex justify-content-between align-items-start gap-3">
@@ -182,33 +185,35 @@
   </div>
 
   <footer class="imsa-footer">
-    <div class="imsa-footer-inner">
-      <div class="imsa-footer-brand">
-        <div class="imsa-footer-brand-top">
-          <img src="images/imsa-logo.jpg" alt="IMSA Logo" />
-          <div class="imsa-footer-brand-text">
-            <strong>IMSA</strong>
-            <span>Industrial Mathematics Students' Association · RUSL</span>
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="images/imsa-logo.jpg" alt="IMSA Logo">
+            <div>
+              <h5 class="mb-0">IMSA</h5>
+              <small>Industrial Mathematics Students' Association · RUSL</small>
+            </div>
           </div>
+          <p class="footer-muted mb-0">Industrial Mathematics Students' Association, Rajarata University of Sri Lanka. Supporting students with structured topics, practice, games, calculators, and articles.</p>
         </div>
-        <p>Supporting students in industrial mathematics, computation, problem-solving, and collaborative research.</p>
+        <div class="col-6 col-lg-3">
+          <h6>Explore</h6>
+          <a href="index.html">Home</a>
+          <a href="topics.html">Topics</a>
+          <a href="practice.html">Practice</a>
+          <a href="games.html">Games</a>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6>Resources</h6>
+          <a href="calculators.html">Calculators</a>
+          <a href="articles.html">Articles</a>
+          <a href="about.html">About Us</a>
+          <a href="admin.html">Admin</a>
+        </div>
       </div>
-      <div class="imsa-footer-col">
-        <h4>Explore</h4>
-        <a href="topics.html">Topics</a>
-        <a href="practice.html">Practice</a>
-        <a href="games.html">Games</a>
-        <a href="calculators.html">Calculators</a>
-      </div>
-      <div class="imsa-footer-col">
-        <h4>Community</h4>
-        <a href="articles.html">Articles</a>
-        <a href="about.html">About Us</a>
-        <a href="admin.html">Admin</a>
-      </div>
-    </div>
-    <div class="imsa-footer-bottom">
-      <p>© 2026 Industrial Mathematics Students' Association (IMSA), Rajarata University of Sri Lanka.</p>
+      <hr>
+      <p class="footer-muted mb-0 small">&copy; <span id="imsaYear">2027</span> Industrial Mathematics Students' Association · Rajarata University of Sri Lanka.</p>
     </div>
   </footer>
 
@@ -268,6 +273,16 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeModal();
       });
+
+      const scrollBtn = document.getElementById("scrollBtn");
+      if (scrollBtn) {
+        const toggleScroll = () => {
+          scrollBtn.style.display = (window.scrollY > 250 || document.documentElement.scrollTop > 250) ? "flex" : "none";
+        };
+        window.addEventListener("scroll", toggleScroll, { passive: true });
+        toggleScroll();
+        scrollBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      }
     })();
   </script>
 </body>
