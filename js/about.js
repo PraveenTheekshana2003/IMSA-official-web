@@ -155,3 +155,82 @@ document.querySelectorAll('.nav-anim a').forEach(link => {
         }
     });
 });
+
+/* ══════════════════════════════════════
+   WAVE LAB
+══════════════════════════════════════ */
+(function () {
+    const canvas = document.getElementById('waveCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const speed = document.getElementById('waveSpeed');
+    const harm = document.getElementById('waveHarm');
+    const eq = document.getElementById('waveEq');
+    let freq = 2;      // number of cycles across the graph
+    let amp = 0.6;     // fraction of half the height
+    let phase = 0;
+    let last = 0;
+
+    function setFromPointer(e) {
+        const r = canvas.getBoundingClientRect();
+        const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+        const y = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
+        freq = 0.5 + x * 7.5;
+        amp = 0.1 + (1 - y) * 0.8;
+    }
+    canvas.addEventListener('pointermove', setFromPointer);
+    canvas.addEventListener('pointerdown', setFromPointer);
+
+    function draw(now) {
+        const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+        last = now;
+        phase += dt * (speed ? +speed.value : 3);
+
+        // match the drawing size to the size on screen
+        const ratio = window.devicePixelRatio || 1;
+        const W = canvas.clientWidth, H = canvas.clientHeight;
+        if (canvas.width !== Math.round(W * ratio) || canvas.height !== Math.round(H * ratio)) {
+            canvas.width = Math.round(W * ratio);
+            canvas.height = Math.round(H * ratio);
+        }
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        // grid and middle axis
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#e9ecf5';
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 50) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+        for (let y = H / 2 % 50; y <= H; y += 50) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+        ctx.stroke();
+        ctx.strokeStyle = '#aeb5c4';
+        ctx.beginPath();
+        ctx.moveTo(0, H / 2);
+        ctx.lineTo(W, H / 2);
+        ctx.stroke();
+
+        // the wave
+        const second = harm && harm.checked;
+        const A = amp * (H / 2 - 8) / (second ? 1.5 : 1);
+        ctx.strokeStyle = '#343cba';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 2) {
+            const t = (x / W) * freq * Math.PI * 2 - phase;
+            let v = Math.sin(t);
+            if (second) v += 0.5 * Math.sin(2 * t);
+            const y = H / 2 - A * v;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        if (eq) {
+            const a = amp.toFixed(2), f = freq.toFixed(1);
+            eq.textContent = second
+                ? `y = ${a} [sin(${f}·2πx − φ) + 0.5 sin(2(${f}·2πx − φ))] / 1.5`
+                : `y = ${a} sin(${f}·2πx − φ)`;
+        }
+        requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+})();
