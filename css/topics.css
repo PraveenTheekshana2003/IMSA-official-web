@@ -270,3 +270,13 @@
   color: #17194f;
   font-size: 0.95rem;
 }
+
+/* Topic tags: one per line */
+.glass-topic-card .topic-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  margin-bottom: auto;  /* keeps the list just under the description */
+}
