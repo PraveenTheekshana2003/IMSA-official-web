@@ -182,3 +182,8 @@ window.addEventListener("load", () => {
     el.style.filter = "none";
   });
 });
+
+// Show the Admin link only to a signed-in admin
+if (localStorage.getItem("ms_role") === "admin") {
+  document.querySelectorAll("[data-admin-link]").forEach((a) => (a.style.display = ""));
+}
