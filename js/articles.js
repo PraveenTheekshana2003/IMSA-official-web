@@ -61,17 +61,9 @@ const guestId = () => {
   return id;
 };
 
-const readAdminArticles = () => {
-  try {
-    return JSON.parse(localStorage.getItem(ADMIN_STORE_KEY) || "[]");
-  } catch {
-    return [];
-  }
-};
-
-const writeAdminArticles = (items) => {
-  localStorage.setItem(ADMIN_STORE_KEY, JSON.stringify(items));
-};
+// Articles live only in Firestore now (no browser-only copies)
+const readAdminArticles = () => [];
+const writeAdminArticles = () => {};
 
 const mergeArticles = (remoteList) => {
   const localList = readAdminArticles();
@@ -431,7 +423,7 @@ if (page === "admin") {
           if (!confirm("Delete this published article?")) return;
           const nextLocal = readAdminArticles().filter((x) => String(x.id) !== targetId);
           writeAdminArticles(nextLocal);
-          try { await F.del(targetId); } catch {}
+          try { await F.del(targetId); } catch (e) { alert("Delete failed: " + (e.code || e.message)); }
           if (String(editingId) === targetId) resetForm();
           load();
         };
@@ -477,25 +469,36 @@ if (page === "admin") {
     const nextLocal = [record, ...localList.filter((x) => String(x.id) !== String(record.id))];
     writeAdminArticles(nextLocal);
 
+    if (image.startsWith("data:")) {
+      return alert("Uploaded files cannot be saved yet. Please paste an image URL instead.");
+    }
     try {
-      if (editingId && typeof F.updateArticle === "function") {
-        await F.updateArticle(editingId, record);
-      } else if (!editingId) {
-        const created = await F.createArticle(record);
-        if (created?.id && typeof F.setStatus === "function") {
-          await F.setStatus(created.id, "approved");
-        }
-      }
-    } catch {}
+      let id = editingId;
+      if (id) await F.updateArticle(id, record);
+      else id = (await F.createArticle(record)).id;
+      await F.setStatus(id, "approved");
+    } catch (err) {
+      return alert("Not saved: " + (err.code || err.message));
+    }
 
     alert(editingId ? "Article updated and published." : "Article published.");
     resetForm();
     load();
   });
 
-  if ($("#aBox")) $("#aBox").hidden = false;
   syncContentPreview();
-  load();
+  F.onUser((u) => {
+    const isAdmin = u?.role === "admin";
+    if (u && !isAdmin) return location.replace("index.html");
+    document.querySelectorAll("[data-admin-link]").forEach((a) => (a.style.display = isAdmin ? "" : "none"));
+    $("#aBox").hidden = !isAdmin;
+    $("#admLogin").hidden = !!u;
+    $("#admLogout").hidden = !u;
+    $("#admWho").textContent = !u ? "Please sign in." : isAdmin ? "Signed in as " + u.name : u.name + " is not an admin.";
+    if (isAdmin) load();
+  });
+  $("#admLogin").onclick = () => F.login().catch((e) => alert("Login failed: " + (e.code || e.message)));
+  $("#admLogout").onclick = () => F.logout().then(() => location.reload());
 
   if ($("#seed")) {
     $("#seed").onclick = async () => {
@@ -517,10 +520,8 @@ if (page === "admin") {
         writeAdminArticles(Array.from(byId.values()));
 
         for (const s of SAMPLES) {
-          try {
-            const r = await F.createArticle(s);
-            if (r?.id) await F.setStatus(r.id, "approved");
-          } catch {}
+          const r = await F.createArticle(s);
+          await F.setStatus(r.id, "approved");
         }
         alert("Sample articles published.");
         load();
