@@ -10,24 +10,14 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
     <style>
-        .level-selector { display: flex; justify-content: center; gap: 12px; margin-bottom: 36px; flex-wrap: wrap; }
-        .level-btn { padding: 9px 26px; border-radius: 30px; font-size: 15px; font-weight: bold; cursor: pointer; border: 2px solid transparent; transition: 0.3s; }
-        .level-btn.easy   { border-color: #4caf50; color: #4caf50; background: transparent; }
-        .level-btn.medium { border-color: #00a2ff; color: #00a2ff; background: transparent; }
-        .level-btn.hard   { border-color: #e53935; color: #e53935; background: transparent; }
-        .level-btn.easy.active,   .level-btn.easy:hover   { background: #4caf50; color: #fff; }
-        .level-btn.medium.active, .level-btn.medium:hover { background: #00a2ff; color: #fff; }
-        .level-btn.hard.active,   .level-btn.hard:hover   { background: #e53935; color: #fff; }
-        .level-badge { display: inline-block; font-size: 13px; padding: 3px 12px; border-radius: 20px; font-weight: bold; margin-left: 10px; vertical-align: middle; }
-        .badge-easy   { background: #4caf50; color: #fff; }
-        .badge-medium { background: #00a2ff; color: #fff; }
-        .badge-hard   { background: #e53935; color: #fff; }
-        .level-panel { display: none; }
-        .level-panel.active { display: block; }
-        .diff-info { max-width: 680px; margin: 0 auto 28px; padding: 10px 18px; border-radius: 10px; font-size: 14px; color: #ccc; text-align: left; }
-        .diff-info.easy   { background: rgba(76,175,80,0.12);  border-left: 4px solid #4caf50; }
-        .diff-info.medium { background: rgba(0,162,255,0.12);  border-left: 4px solid #00a2ff; }
-        .diff-info.hard   { background: rgba(229,57,53,0.12);  border-left: 4px solid #e53935; }
+        /* Same font and colours as the Home page */
+        html body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #20243a; background: #f4f6fb; }
+        .practice-hero { background: linear-gradient(120deg, #11143f 0%, #20266b 58%, #3b4bd0 100%); color: #fff; text-align: center; padding: 56px 20px; margin-bottom: 36px; }
+        .practice-hero h2 { font-weight: 850; letter-spacing: -1px; font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 10px; }
+        .practice-hero p { color: #d7dcff; font-size: 1.08rem; margin: 0; }
+        /* space between the Hard rounds and the footer */
+        .practice-section { padding-bottom: 72px; }
+        .practice-section.g-quiz { padding-top: 24px; }
     </style>
     <link rel="stylesheet" href="css/site.css">
 </head>
@@ -60,8 +50,10 @@
     </header>
 
     <section class="practice-section">
-        <h2>Practice Problems</h2>
-        <p class="subtitle">University-level practice. Play round by round, earn stars and XP!</p>
+        <div class="practice-hero">
+            <h2>Practice Problems</h2>
+            <p>Play round by round, earn stars and XP!</p>
+        </div>
         <div id="game"></div>
     </section>
 
@@ -102,6 +94,6 @@
   
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="js/site.js"></script>
-    <script src="js/practice.js?v=2"></script>
+    <script src="js/practice.js?v=3"></script>
 </body>
 </html>
