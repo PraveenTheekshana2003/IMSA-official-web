@@ -635,3 +635,37 @@ footer.imsa-footer {
   margin-right: auto;
   text-align: center;
 }
+
+/* Same logo and font in navbar and footer */
+.imsa-brand img,
+.imsa-footer img {
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  border-radius: 10px;
+}
+
+.imsa-brand-text strong,
+.imsa-brand-text small,
+.imsa-footer h5,
+.imsa-footer h5 + small {
+  display: block;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.3;
+}
+
+.imsa-brand-text strong,
+.imsa-footer h5 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #fff;
+}
+
+.imsa-brand-text small,
+.imsa-footer h5 + small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #bfc5ff;
+}
